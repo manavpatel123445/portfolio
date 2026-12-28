@@ -1,14 +1,14 @@
 "use client";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 import { config } from "@/data/config";
+import { usePage } from "@/lib/use-page";
 import { cn } from "@/lib/utils";
 
 const DESIGNS = [["V1", "/"], ["V2", "/v2"], ["V3", "/v3"], ["V7", "/v7"], ["V8", "/v8"]];
 
 /** Lets you compare the designs. Turn it off in config.ts when you have chosen one. */
 export default function DesignSwitch() {
-  const pathname = usePathname();
+  const pathname = usePage();
   if (!config.showDesignSwitch || !DESIGNS.some(([, href]) => href === pathname)) return null;
   return (
     <nav aria-label="Compare designs" className="fixed bottom-3 left-3 z-50 flex md:left-1/2 md:-translate-x-1/2 rounded-md bg-black p-1 text-sm font-bold text-white shadow-lg print:hidden">

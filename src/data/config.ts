@@ -19,7 +19,7 @@ const config = {
     time: "", // for example "India, UTC+5:30"
   },
   // Your real web address once it is online. Used for link previews and search.
-  site: "http://localhost:3000",
+  site: "https://manavpatel123445.github.io",
   // Set to false when every sample is replaced.
   showSampleNotice: true,
   // The V1 / V2 / V3 / V7 / V8 buttons. Set to false when you have chosen a design.

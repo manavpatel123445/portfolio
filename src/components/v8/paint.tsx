@@ -1,7 +1,7 @@
 "use client";
 import { useSyncExternalStore } from "react";
-import { usePathname } from "next/navigation";
 import { config } from "@/data/config";
+import { usePage } from "@/lib/use-page";
 import { cn } from "@/lib/utils";
 
 /**
@@ -33,7 +33,7 @@ const choose = (index: number) => {
 /** Gives V8 its colours. While you compare designs, it also shows buttons to try the other sets. */
 export default function Paint({ className, children }: { className: string; children: React.ReactNode }) {
   const index = useSyncExternalStore(listen, read, () => 0);
-  const front = usePathname() === "/v8";
+  const front = usePage() === "/v8";
   const { main, paper, pop } = COLOURS[index];
   return (
     <div className={cn("v8", className)} style={{ "--main": main, "--paper": paper, "--pop": pop } as React.CSSProperties}>

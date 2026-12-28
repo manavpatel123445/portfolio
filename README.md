@@ -58,3 +58,7 @@ V3 needs nothing extra for a new project: it gets a stop on the road, its pictur
 
     npm run dev      # http://localhost:3000
     npm run build && npm start
+
+## Put it online on GitHub
+
+The website is at https://manavpatel123445.github.io. GitHub Pages shows the files in the `manavpatel123445.github.io` repository. That repository has only the finished website, not this code. To make those files, run `GITHUB_PAGES=1 pnpm build`. They are then in the `out` folder. Add an empty file named `.nojekyll` next to `index.html`.
