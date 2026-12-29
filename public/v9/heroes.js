@@ -1,6 +1,6 @@
 const options5=['minimal','creative','clients','motionHero'];
 const choice=options5[Number(new URLSearchParams(location.search).get('hero'))-1]||'cinema';
-document.body.classList.add(choice);
+document.body.classList.remove('cinema');document.body.classList.add(choice);document.querySelector('.journey').hidden=choice!=='clients';
 options5.forEach(id=>document.getElementById(id).hidden=id!==choice);
 const reduce5=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const el5=id=>document.getElementById(id);

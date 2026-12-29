@@ -36,7 +36,8 @@ Keep this for your best 2 or 3. Projects without a `flow` go in the "More work" 
 - V7 is an illustrated manual: blue line drawings on pink paper. It opens with a phone, a screen and a server drawn in 3D lines (`hero.tsx`, `machine.ts`), and scrolling puts them together. Each drawing turns into the real screen. It opens at `/v7`. Its files are in `src/components/v7` and `src/app/v7`.
 - All designs use the same words and projects from `src/data`.
 - V8 is a round wall with one real screen for each project. People can turn it. When you scroll, the first screen changes into a website, a server and an app (`intro.tsx`), and then the projects change like scenes (`film.tsx`). It has two colours and a little of a third. Each project has its own story page. It opens at `/v8`. Its files are in `src/components/v8` and `src/app/v8`.
-- All designs share one scroll reveal, `src/components/motion/reveal.tsx`. Put `data-reveal` on a group and its parts come in one after the other. It is off for people who ask for less motion.
+- V9 is plain files (no build) in `public/v9`. It opens at `/v9/`. It uses the project pictures in `public/assets/v2`.
+- All designs except V9 share one scroll reveal, `src/components/motion/reveal.tsx`. Put `data-reveal` on a group and its parts come in one after the other. It is off for people who ask for less motion.
 - The V1 / V2 / V3 / V7 / V8 buttons are only for comparing. Set `showDesignSwitch` to `false` in `src/data/config.ts` to remove them.
 
 V2 shows its project screens from `public/assets/v2`. For a new project, add `your-id-phone.webp` (696 x 1636) or `your-id-web.webp` (1450 x 1000), then add the id to `PHONE_SCREENS`, `WEB_SCREENS` and `BACKEND` at the top of `src/components/v2/scene.tsx`, and a background colour to `TINTS` in `src/components/v2/page.tsx`.
@@ -62,7 +63,7 @@ V3 needs nothing extra for a new project: it gets a stop on the road, its pictur
 
 ## Put it online on GitHub
 
-The website is at https://manavpatel123445.github.io. GitHub Pages shows the files in the `manavpatel123445.github.io` repository. That repository has only the finished website, not this code. To make those files, run `GITHUB_PAGES=1 pnpm build`. They are then in the `out` folder. Add an empty file named `.nojekyll` next to `index.html`.
+The website is at https://manavpatel123445.github.io. GitHub Pages shows the files in the `manavpatel123445.github.io` repository. That repository has only the finished website, not this code. To make those files, run `GITHUB_PAGES=1 pnpm build`. They are then in the `out` folder. Add an empty file named `.nojekyll` next to `index.html`. Change V9 here in `public/v9`, not only in the website repository, or the next update puts the old one back.
 
 ## V10: the portfolio for a Unity mobile game developer
 

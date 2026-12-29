@@ -3,7 +3,7 @@ const chapters=[
  ['frontend','React  /  JavaScript  /  CSS','I build web interfaces that fit the screen in front of you.','web','#ff6027'],
  ['backend','Node.js  /  Express  /  MongoDB','I connect each screen to the data it needs.','api','#65ecba'],
  ['mobile','Flutter  /  Dart','I build mobile apps that feel natural under your thumb.','phone','#87baff'],
- ['projects','Selected work  /  02','Try a course approval flow or find a recipe by ingredient.','desk','#bc9aff']
+ ['projects','Selected work  /  05','Try a course approval flow or find a recipe by ingredient.','desk','#bc9aff']
 ];
 const q=s=>document.querySelector(s),motion=!matchMedia('(prefers-reduced-motion:reduce)').matches;
 const clock=()=>$('ist').textContent=new Date().toLocaleTimeString('en-GB',{timeZone:'Asia/Kolkata',hour:'2-digit',minute:'2-digit'})+' IST';clock();setInterval(clock,15000);
@@ -12,7 +12,7 @@ $('call8').onclick=()=>$('book').click();
 let active=-1;
 function go(i){window.scrollTo({top:i>=4?$('film').offsetHeight:i*($('film').offsetHeight-innerHeight)/3,behavior:motion?'smooth':'instant'})}
 chapters.forEach(([name,,,file],i)=>{
- let img=new Image();img.alt='';img.src=file+'.webp';$('stills').append(img);
+ let img=new Image();img.alt='';img.fetchPriority=i?'low':'high';img.src=file+'.webp';$('stills').append(img);
  let b=document.createElement('button');b.ariaLabel=name;b.onclick=()=>go(i);$('dots8').append(b)
 });
 $('next8').onclick=()=>go(active+1);
@@ -45,6 +45,6 @@ tools.forEach(([name,detail],i)=>{
 });
 addEventListener('resize',()=>{for(let b of $('chips8').children)b.style.left=b.style.top='0px'});
 const filters=document.querySelectorAll('#filters8 button');
-filters.forEach((b,i)=>b.onclick=()=>{filters.forEach(f=>f.setAttribute('aria-pressed',f===b));q('.case.education').hidden=i===2;$('recipe').hidden=i===1});
+filters.forEach((b,i)=>b.onclick=()=>{filters.forEach(f=>f.setAttribute('aria-pressed',f===b));document.querySelectorAll('[data-group]').forEach(card=>card.hidden=i!==0&&!card.dataset.group.split(' ').includes(String(i)));q('.case.education').hidden=i>1;$('recipe').hidden=i===1||i===3});
 $('brief8').onsubmit=e=>{e.preventDefault();location.href='mailto:manavrpatel12345@gmail.com?subject=Project%20brief&body='+encodeURIComponent([...new FormData(e.target)].map(([k,v])=>k+' — '+v).join('\n'))}
 })();
