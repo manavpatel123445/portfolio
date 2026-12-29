@@ -78,8 +78,8 @@ export default function Film() {
         picture.style.borderRadius = `${(14 * shrink) / scale}px`;
         // The picture is soft while the big name is on it, so its words do not mix with the name.
         const soft = 1 - during(t, [SHRINK[0] + 0.04, SHRINK[1] - 0.04]);
-        picture.style.filter = soft ? `blur(${soft * 9}px)` : "none";
-        shade.style.opacity = `${(1 - during(t, [SHRINK[0] + 0.1, SHRINK[1]])) * (0.96 - 0.1 * focus)}`;
+        picture.style.filter = soft ? `blur(${soft * 5}px)` : "none";
+        shade.style.opacity = `${(1 - during(t, [SHRINK[0] + 0.1, SHRINK[1]])) * (0.92 - 0.06 * focus)}`;
 
         // The big name moves to its place beside the picture, and there the real heading takes over.
         const { x: nameX, y: nameY, scale: nameScale } = paths[index];

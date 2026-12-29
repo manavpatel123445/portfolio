@@ -9,6 +9,7 @@ import projects, { builtWith, type Project } from "@/data/projects";
 import { usePerfProfile } from "@/hooks/use-perf-profile";
 import { useFitName } from "@/lib/use-fit-name";
 import { cn } from "@/lib/utils";
+import Reveal, { Words } from "../motion/reveal";
 import SmoothScroll from "../smooth-scroll";
 import { SOCIALS } from "../social/social-media-icons";
 import { HERO, setScene, useCover, useScene, useZone, type Scene } from "./stage";
@@ -31,6 +32,7 @@ export default function V2Page({ className }: { className: string }) {
   return (
     <SmoothScroll>
       <div className={cn("v2 relative", className)}>
+        <Reveal />
         <Tint />
         <Name />
         {ready && !flat && <V2Scene onFail={onFail} />}
@@ -96,7 +98,7 @@ function Hero({ flat }: { flat: boolean }) {
   const { ref } = useZone<HTMLElement>(HERO);
   return (
     <section ref={ref} id="top" className="relative h-[100svh] px-5 pt-20 md:px-10 md:pt-24">
-      <p data-text className="max-w-[24ch] text-xl font-semibold leading-tight md:max-w-[17ch] md:text-2xl">
+      <p data-text className="v2-intro font-semibold leading-tight">
         I build mobile apps, the servers behind them, and the websites beside them.
       </p>
       {flat
@@ -122,23 +124,25 @@ function Block({ scene, tint, flat, children }: { scene: Partial<Scene>; tint: s
   );
 }
 
+/** The result comes first and is the strongest. The rest explains it. */
 function Facts({ project }: { project: Project }) {
-  const facts = [["The problem", project.problem], ["What I built", project.part], ["The result", project.result]];
+  const facts = [["The problem", project.problem], ["What I built", project.part]];
   return (
-    <>
-      <dl className="mt-8 grid gap-6 sm:grid-cols-2">
+    <div data-reveal>
+      <p data-item className="v2-result"><span className="sr-only">The result: </span>{project.result}</p>
+      <dl className="mt-7 grid gap-6 sm:grid-cols-2">
         {facts.map(([title, text]) => (
-          <div key={title}><dt className="font-extrabold">{title}</dt><dd className="max-w-[40ch]">{text}</dd></div>
+          <div key={title} data-item><dt className="font-extrabold">{title}</dt><dd className="max-w-[40ch]">{text}</dd></div>
         ))}
       </dl>
-      <p className="mt-6"><span className="font-extrabold">Built with</span> {builtWith(project)}</p>
+      <p data-item className="mt-6 text-base">Built with {builtWith(project)}</p>
       {(project.live || project.github) && (
-        <p className="mt-8 flex flex-wrap gap-3">
+        <p data-item className="mt-7 flex flex-wrap items-center gap-x-7 gap-y-3">
           {project.live && <a className="v2-button v2-solid" href={project.live} target="_blank" rel="noopener">Open it</a>}
-          {project.github && <a className="v2-button" href={project.github} target="_blank" rel="noopener">See the code</a>}
+          {project.github && <a className={project.live ? "v2-link py-1 font-bold" : "v2-button v2-solid"} href={project.github} target="_blank" rel="noopener">See the code</a>}
         </p>
       )}
-    </>
+    </div>
   );
 }
 
@@ -152,9 +156,8 @@ function ProjectBlock({ project, flat }: { project: Project; flat: boolean }) {
   const scene = useMemo<Partial<Scene>>(() => ({ mode: "project", project: project.id, tint }), [project.id, tint]);
   return (
     <Block scene={scene} tint={tint} flat={flat}>
-      <h2 className="text-[clamp(5rem,13.5vw,14rem)]">{project.title}</h2>
-      <p className="mt-5 font-semibold">{project.category}</p>
-      <p className="mt-6 max-w-[30ch] text-2xl font-semibold leading-tight lg:text-[2rem]">{project.summary}</p>
+      <h2 data-reveal="words" className="text-[clamp(5rem,13.5vw,14rem)]"><Words text={project.title} /></h2>
+      <div data-reveal><p className="mt-6 max-w-[28ch] text-2xl font-semibold leading-tight lg:text-[2rem]">{project.summary}</p></div>
       <Facts project={project} />
       {flat && <Picture project={project} beside />}
     </Block>
@@ -225,17 +228,13 @@ function Inside({ scene, tint, title, text, groups, flat }: (typeof INSIDE)[numb
   const full = useMemo(() => ({ ...scene, tint }), [scene, tint]);
   return (
     <Block scene={full} tint={tint} flat={flat}>
-      <h2 className="text-[clamp(4.6rem,11vw,11.5rem)]">{title}</h2>
-      <p className="mt-6 max-w-[34ch] text-2xl font-semibold leading-tight">{text}</p>
+      <h2 data-reveal="words" className="text-[clamp(4.6rem,11vw,11.5rem)]"><Words text={title} /></h2>
+      <div data-reveal><p className="mt-6 max-w-[34ch] text-xl font-semibold leading-tight lg:text-2xl">{text}</p></div>
       {groups.map(([label, skills]) => (
         <div key={label} className="mt-8">
-          <h3 className="text-3xl">{label}</h3>
-          <ul className="mt-3 max-w-[38rem]">
-            {skills.map((skill) => (
-              <li key={skill.name} className="grid gap-x-6 border-t border-current/30 py-1.5 sm:grid-cols-[11rem_1fr]">
-                <strong>{skill.label}</strong><span>{skill.shortDescription}</span>
-              </li>
-            ))}
+          <h3 className="v2-label">{label}</h3>
+          <ul data-reveal className="v2-names">
+            {skills.map((skill) => <li key={skill.name}>{skill.label}</li>)}
           </ul>
         </div>
       ))}
@@ -250,16 +249,16 @@ function Experience() {
   useCover(ref);
   return (
     <section ref={ref} id="experience" data-text className="relative z-10 rounded-[2rem] bg-[hsl(var(--foreground))] px-5 py-20 text-white lg:rounded-[3rem] lg:px-10 lg:py-32">
-      <h2 className="text-[clamp(5rem,13.5vw,14rem)]">Experience</h2>
-      <p className="mt-8 max-w-[44ch] text-2xl font-semibold leading-snug">{config.about}</p>
+      <h2 data-reveal="words" className="text-[clamp(5rem,13.5vw,14rem)]"><Words text="Experience" /></h2>
+      <div data-reveal><p className="mt-8 max-w-[44ch] text-xl leading-snug text-white/85">{config.about}</p></div>
       <ol className="mt-16 lg:mt-24">
         {EXPERIENCE.map((job) => (
-          <li key={job.id} className="grid gap-5 border-t-2 border-white/25 py-10 lg:grid-cols-12 lg:gap-10">
-            <p className="v2-big text-6xl text-[#a9c1ff] lg:col-span-4 lg:text-8xl">{job.periods.map(({ start, end }) => `${start} to ${end === "Present" ? "now" : end}`).join(", ")}</p>
+          <li key={job.id} data-reveal className="grid gap-5 border-t-2 border-white/25 py-10 lg:grid-cols-12 lg:gap-10">
+            <p data-item className="text-xl font-bold text-[#a9c1ff] lg:col-span-4">{job.periods.map(({ start, end }) => `${start} to ${end === "Present" ? "now" : end}`).join(", ")}</p>
             <div className="lg:col-span-8">
-              <h3 className="text-5xl lg:text-6xl">{job.title}</h3>
-              <p className="mt-2 text-white/75">{job.company}</p>
-              <ul className="mt-5 grid max-w-[60ch] gap-2 text-xl leading-snug">{job.description.map((point) => <li key={point}>{point}</li>)}</ul>
+              <h3 data-item className="text-6xl lg:text-8xl">{job.title}</h3>
+              <p data-item className="mt-2 text-white/75">{job.company}</p>
+              <ul className="mt-5 grid max-w-[60ch] gap-2 text-xl leading-snug">{job.description.map((point) => <li key={point} data-item>{point}</li>)}</ul>
               <p className="mt-5 text-white/75">{job.skills.map((name) => SKILLS[name].label).join(", ")}</p>
             </div>
           </li>
@@ -290,9 +289,9 @@ function Contact() {
     setTimeout(() => setLabel("Copy email"), 2000);
   };
   return (
-    <section ref={ref} id="contact" className="relative flex min-h-[115svh] flex-col justify-end px-5 pb-20 pt-[62svh] md:px-10">
+    <section ref={ref} id="contact" className="relative flex min-h-[100svh] flex-col justify-end px-5 pb-20 pt-[50svh] lg:pt-[56svh] md:px-10">
       <div data-text className="w-full">
-        <h2 className="text-[clamp(5.5rem,17vw,20rem)]">Hire me</h2>
+        <h2 data-reveal="words" className="text-[clamp(5.5rem,17vw,20rem)]"><Words text="Hire me" /></h2>
         <div className="mt-5 flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
           <a href={`mailto:${config.email}`} className="v2-link w-fit max-w-full break-words text-2xl font-bold md:text-4xl">{config.email}</a>
           <div className="flex flex-wrap gap-3">

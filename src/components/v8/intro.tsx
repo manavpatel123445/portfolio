@@ -2,6 +2,7 @@
 import { useEffect, useRef } from "react";
 import { Camera, Check } from "lucide-react";
 import { clamp, during, PLAIN } from "./scroll";
+import { pose } from "./pose";
 
 // CHANGE THE WORDS HERE. One booking goes from the website to the server to the app.
 const PARTS = [
@@ -88,6 +89,7 @@ export default function Intro({ children }: { children: React.ReactNode }) {
       const fade = during(now, [0.2, 0.38]);
       wall.style.transform = now ? `translate3d(0, ${box.y - boxes[0].y}px, 0) scale(${box.w / boxes[0].w})` : "";
       wall.style.opacity = `${1 - fade}`;
+      Object.assign(pose, { y: box.y - boxes[0].y, size: box.w / boxes[0].w, open: during(now, [0, 0.3]), seen: 1 - fade });
       wall.style.visibility = fade === 1 ? "hidden" : "";
       wall.style.pointerEvents = now > 0.05 ? "none" : "";
       const solid = during(now, [0.08, 0.21]);
@@ -119,6 +121,7 @@ export default function Intro({ children }: { children: React.ReactNode }) {
       cancelAnimationFrame(frame); frame = 0; now = -1;
       if (plain.matches) moved.forEach((item) => item.removeAttribute("style"));
       else { measure(); ask(); }
+      if (plain.matches) Object.assign(pose, { y: 0, size: 1, open: 0, seen: 1 });
     };
     setup();
     // The name gets its size after the fonts load, and that moves the wall.

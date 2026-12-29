@@ -1,0 +1,16 @@
+<!doctype html>
+<title>Make the V11 worlds</title>
+<script type="importmap">{"imports":{"three":"/three/build/three.module.js","three/addons/":"/three/examples/jsm/"}}</script>
+<p id="say">Working…</p>
+<script type="module">
+import { bake } from "./kit.js";
+import { GLTFExporter } from "three/addons/exporters/GLTFExporter.js";
+for (const name of ["roof-dash", "fruit-pop", "tiny-drift"]) {
+  const made = (await import(`./${name}.js`)).default();
+  made.still();
+  const { out, an } = bake(made.root, made.clips);
+  await fetch(`/save/${name}.glb`, { method: "PUT", body: await new GLTFExporter().parseAsync(out, { binary: true, animations: an, onlyVisible: false }) });
+}
+document.querySelector("#say").textContent = "Done. You can close this page.";
+await fetch("/done", { method: "PUT" });
+</script>

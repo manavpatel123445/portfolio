@@ -33,16 +33,17 @@ Keep this for your best 2 or 3. Projects without a `flow` go in the "More work" 
 - V1 is the dark design with the 3D keyboard. It opens at `/`. Its files are in `src/components/sections` and `src/components/keyboard`.
 - V2 is the bright design with the 3D phone, computer, server and database. It opens at `/v2`. Its files are in `src/components/v2` and `src/app/v2`.
 - V3 is a drive through a small 3D town, from morning to night. It opens at `/v3`. Its files are in `src/components/v3` and `src/app/v3`.
-- V7 is an illustrated manual: blue line drawings on pink paper, no 3D and no game. Each drawing turns into the real screen. It opens at `/v7`. Its files are in `src/components/v7` and `src/app/v7`.
+- V7 is an illustrated manual: blue line drawings on pink paper. It opens with a phone, a screen and a server drawn in 3D lines (`hero.tsx`, `machine.ts`), and scrolling puts them together. Each drawing turns into the real screen. It opens at `/v7`. Its files are in `src/components/v7` and `src/app/v7`.
 - All designs use the same words and projects from `src/data`.
 - V8 is a round wall with one real screen for each project. People can turn it. When you scroll, the first screen changes into a website, a server and an app (`intro.tsx`), and then the projects change like scenes (`film.tsx`). It has two colours and a little of a third. Each project has its own story page. It opens at `/v8`. Its files are in `src/components/v8` and `src/app/v8`.
+- All designs share one scroll reveal, `src/components/motion/reveal.tsx`. Put `data-reveal` on a group and its parts come in one after the other. It is off for people who ask for less motion.
 - The V1 / V2 / V3 / V7 / V8 buttons are only for comparing. Set `showDesignSwitch` to `false` in `src/data/config.ts` to remove them.
 
 V2 shows its project screens from `public/assets/v2`. For a new project, add `your-id-phone.webp` (696 x 1636) or `your-id-web.webp` (1450 x 1000), then add the id to `PHONE_SCREENS`, `WEB_SCREENS` and `BACKEND` at the top of `src/components/v2/scene.tsx`, and a background colour to `TINTS` in `src/components/v2/page.tsx`.
 
 To change V8: the colour sets are in `src/components/v8/paint.tsx` (the first set is the one people see). The "hard part" of each project is in `src/components/v8/work.ts`. The "What I did" lines are `did` in `src/data/projects.tsx`. The words for "I'm hiring" and "I have a project" are at the top of `src/components/v8/page.tsx`. Your job type, reply time and time zone are in `job` in `src/data/config.ts`.
 
-V7 draws each project as parts on a table: `phone`, `monitor`, `server` and `data`. The words, the parts, the cables and the steps are in `src/components/v7/scenes.ts`. Your role and first sentence are at the top of `src/components/v7/page.tsx`.
+V7 draws each project as parts on a table: `phone`, `monitor`, `server` and `data`. The words, the parts, the cables and the steps are in `src/components/v7/scenes.ts`. Your role and the three opening titles are at the top of `src/components/v7/hero.tsx`.
 
 To add a project to V7:
 
@@ -62,3 +63,17 @@ V3 needs nothing extra for a new project: it gets a stop on the road, its pictur
 ## Put it online on GitHub
 
 The website is at https://manavpatel123445.github.io. GitHub Pages shows the files in the `manavpatel123445.github.io` repository. That repository has only the finished website, not this code. To make those files, run `GITHUB_PAGES=1 pnpm build`. They are then in the `out` folder. Add an empty file named `.nojekyll` next to `index.html`.
+
+## V10: the portfolio for a Unity mobile game developer
+
+Everything is in `src/data/game-developer.ts`: name, email, links, games, numbers, code and jobs. The three games there are samples. To show a real game, put a tall phone recording (720 x 1560, mp4) and one picture from it (jpg, same name) in `public/assets/v10`, and use that name as the `id` of the game. The scene "Runs fast" shows one game with few frames and then with all of them, so its video needs 60 frames each second.
+
+One phone stays on the screen for the whole page. The order and the length of the scenes are in `src/components/v10/plan.ts`.
+
+## V11: the games build themselves
+
+The same developer and the same content file as V10, `src/data/game-developer.ts`. Each game is a small 3D world. While you scroll it is a plan in lines, then white blocks, then colours, and then it plays.
+
+- The order and length of the scenes, and where each world stands: `src/components/v11/plan.ts`. The 3D: `src/components/v11/world.ts`. The words: `src/components/v11/show.tsx`.
+- The worlds are `public/assets/v11/<game id>.glb`. The three there are samples. Their source is in `tools/v11`. To make them again, run `node tools/v11/make.mjs` and open the link it gives.
+- To show a real game, export one small scene from Unity as `.glb` (for example with the free glTFast package) with plain colours, about 25,000 points or fewer, and use the game's `id` as the file name. The lines and the white blocks are made on the page. An animation in the file plays when the game is done.

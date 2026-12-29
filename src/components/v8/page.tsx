@@ -7,6 +7,7 @@ import { useFitName } from "@/lib/use-fit-name";
 import { SOCIALS } from "../social/social-media-icons";
 import Film from "./film";
 import Intro from "./intro";
+import Reveal, { Words } from "../motion/reveal";
 import { Reading, Row } from "./moving";
 import Skills, { USED } from "./skills";
 import Wall from "./wall";
@@ -30,6 +31,7 @@ export default function V8Page() {
   const [reader, setReader] = useState<Reader>("job");
   return (
     <main className="v8-page">
+      <Reveal />
       <Hero reader={reader} setReader={setReader} />
       <Row words={USED} />
       <Reading text={ABOUT} />
@@ -71,19 +73,19 @@ function Experience() {
   return (
     <section id="experience" className="v8-section">
       <div className="v8-inner">
-        <h2 className="v8-title">Experience</h2>
+        <h2 className="v8-title" data-reveal="words"><Words text="Experience" /></h2>
         <ol className="v8-jobs">
           {EXPERIENCE.map(({ id, periods, title, company, description, skills }) => (
-            <li key={id}>
-              <p>{periods.map(({ start, end }) => `${start} to ${end.toLowerCase()}`).join(", ")}</p>
+            <li key={id} data-reveal>
+              <p data-item>{periods.map(({ start, end }) => `${start} to ${end.toLowerCase()}`).join(", ")}</p>
               <div>
-                <h3>{title}</h3><p>{company}</p>
-                <ul>{description.map((text) => <li key={text}>{text}</li>)}</ul>
-                <p className="v8-small">{skills.map((skill) => SKILLS[skill].label).join(", ")}</p>
+                <h3 data-item>{title}</h3><p data-item>{company}</p>
+                <ul>{description.map((text) => <li key={text} data-item>{text}</li>)}</ul>
+                <p className="v8-small" data-item>{skills.map((skill) => SKILLS[skill].label).join(", ")}</p>
               </div>
             </li>
           ))}
-          {EDUCATION.map(({ title, place, period }) => <li key={title}><p>{period}</p><div><h3>{title}</h3><p>{place}</p></div></li>)}
+          {EDUCATION.map(({ title, place, period }) => <li key={title} data-reveal><p>{period}</p><div><h3>{title}</h3><p>{place}</p></div></li>)}
         </ol>
       </div>
     </section>
@@ -100,7 +102,7 @@ function Contact({ reader }: { reader: Reader }) {
   const facts = [["Looking for", type], ["I reply", reply], ["My time", time]].filter(([, text]) => text);
   return (
     <footer id="contact" className="v8-contact v8-dark">
-      <h2 className="v8-title">{FOR[reader].ask}</h2>
+      <h2 className="v8-title v8-ask" data-reveal="words"><Words text={FOR[reader].ask} /></h2>
       <a href={mail(reader)} className="v8-mail">{config.email}</a>
       <div className="v8-buttons">
         <button type="button" className="v8-button" onClick={copy}><span aria-live="polite">{label}</span></button>

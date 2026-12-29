@@ -39,6 +39,10 @@
 .v8-wall { --w: min(72vw, 54svh); --r: calc(var(--w) * 1.82); position: relative; width: 100vw; height: calc(var(--w) / 1.45); margin-top: calc(var(--w) * 0.12); perspective: calc(var(--w) * 2.3); cursor: grab; touch-action: pan-y; user-select: none; }
 .v8-wall:active { cursor: grabbing; }
 .v8-size { position: absolute; width: var(--w); height: 0; }
+/* The bent screens in 3D. They cover the whole first screen, but the cards below stay the links. */
+.v8-3d { position: absolute; left: 0; pointer-events: none; }
+.v8-wall[data-three="true"] .v8-card { box-shadow: none; overflow: visible; }
+.v8-wall[data-three="true"] .v8-card img { visibility: hidden; }
 .v8-ring { position: absolute; inset: 0; pointer-events: none; transform-style: preserve-3d; transform: translateZ(var(--r)); }
 .v8-card { position: absolute; pointer-events: auto; left: calc(50% - var(--w) / 2); top: 0; width: var(--w); height: calc(var(--w) / 1.45); border-radius: calc(var(--w) * 0.028); overflow: hidden; box-shadow: 0 30px 60px -20px rgb(0 0 0 / 0.45); }
 .v8-card img { width: 100%; height: 100%; object-fit: cover; }
@@ -59,6 +63,12 @@
   .v8-wall { --w: max(15rem, min(36vw, 116svh - 26rem)); }
   .v8-hello { grid-template-columns: 1fr auto; align-items: end; }
   .v8-hello > p { min-height: 2.6em; }
+}
+@media (max-width: 767px) and (max-height: 700px) {
+  .v8-wall-area { gap: 0.6rem; }
+  .v8-wall { --w: 54vw; }
+  .v8-hello { gap: 0.6rem; margin-top: 0.6rem; }
+  .v8-hello > p { min-height: 0; font-size: 1rem; }
 }
 @media (min-width: 768px) and (orientation: portrait) { .v8-wall { --w: min(60vw, 44svh); } }
 
@@ -168,6 +178,7 @@
 @media print { .v8-try { display: none; } }
 
 /* Skills */
+.v8-uses span { font-weight: 500; }
 .v8-lead { margin-top: 1.5rem; font-size: clamp(1.15rem, 1.7vw, 1.5rem); }
 .v8-chips { display: flex; flex-wrap: wrap; gap: clamp(0.5rem, 1.1vw, 1.1rem); padding-block: clamp(2rem, 4vw, 4rem); }
 .v8-chip { padding: 0.35em 0.75em; border-radius: 99px; box-shadow: inset 0 0 0 2px currentColor; font-family: var(--v8-display); font-weight: 600; letter-spacing: -0.03em; font-size: clamp(1.45rem, 3.7vw, 3.6rem); line-height: 1.2; transition: background-color 0.2s, color 0.2s; }
@@ -189,6 +200,7 @@
 @media (min-width: 768px) { .v8-jobs > li { grid-template-columns: 1fr 2.2fr; } }
 
 /* Contact */
+.v8 .v8-ask { font-size: clamp(3.6rem, min(12vw, 24svh), 13rem); }
 .v8-contact { padding: clamp(5rem, 10vw, 9rem) var(--edge) 6rem; }
 .v8-mail { display: block; width: fit-content; max-width: 100%; margin-block: clamp(2rem, 4vw, 3.5rem); font-size: clamp(1.3rem, 4.2vw, 3.8rem); font-weight: 500; letter-spacing: -0.03em; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.18em; }
 .v8-facts { display: grid; gap: 1.25rem 2.5rem; margin-top: 2.5rem; }

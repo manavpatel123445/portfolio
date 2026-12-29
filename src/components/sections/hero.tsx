@@ -64,8 +64,8 @@ export default function HeroSection() {
 
   return (
     <section id="hero" ref={ref} className="relative flex h-[100svh] flex-col justify-end px-5 pb-16 lg:px-10 lg:pb-12">
-      <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-        <p className="max-w-[17ch] font-display text-[1.7rem] font-semibold leading-[1.15] tracking-tight lg:text-[2.6rem]">
+      <div data-band="bottom" className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+        <p data-item className="max-w-[17ch] [@media(max-height:480px)]:max-w-none [@media(max-height:480px)]:text-xl font-display text-[1.7rem] font-semibold leading-[1.15] tracking-tight lg:text-[2.6rem]">
           I build the{" "}
           {PARTS.map(({ layer, text }, index) => (
             <span key={layer}>
@@ -84,7 +84,7 @@ export default function HeroSection() {
             </span>
           ))}
         </p>
-        <div className="flex flex-wrap items-center gap-3">
+        <div data-item className="flex flex-wrap items-center gap-3">
           <Button size="lg" asChild>
             <Link href="/resume" className="gap-2"><FileText size={18} />View resume</Link>
           </Button>

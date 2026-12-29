@@ -74,7 +74,7 @@ function Drawing({ id, scene, layout, real, step, className }: Props) {
   const small = layout.size[0] < 500;
   const { top = 0 } = layout;
   return (
-    <svg viewBox={`0 ${top} ${layout.size[0]} ${layout.size[1] - top}`} className={cn("block h-auto w-full overflow-visible", className)} aria-hidden="true">
+    <svg viewBox={`0 ${top} ${layout.size[0]} ${layout.size[1] - top}`} className={cn("h-full w-full overflow-visible", className)} aria-hidden="true">
       {!small && tables.map((y) => <path key={y} className="table" d={`M0 ${y}H${layout.size[0]}`} />)}
       {Object.entries(layout.cables).map(([name, d]) => <path key={name} className="cable" d={d} />)}
       {now?.via?.map((name, i) => {

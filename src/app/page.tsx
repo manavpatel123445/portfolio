@@ -1,3 +1,4 @@
+import Reveal from "@/components/motion/reveal";
 import SmoothScroll from "@/components/smooth-scroll";
 import AnimatedBackground from "@/components/animated-background";
 import { StageLight, StageZone } from "@/components/stage-zone";
@@ -10,6 +11,7 @@ import ContactSection from "@/components/sections/contact";
 export default function MainPage() {
   return (
     <SmoothScroll>
+      <Reveal />
       <StageLight />
       <HeroName />
       <AnimatedBackground />

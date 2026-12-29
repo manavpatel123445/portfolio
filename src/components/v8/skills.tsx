@@ -1,4 +1,5 @@
 "use client";
+import { Words } from "../motion/reveal";
 import { motion } from "motion/react";
 import Link from "next/link";
 import { useRef, useState, useSyncExternalStore } from "react";
@@ -30,7 +31,7 @@ export default function Skills() {
   return (
     <section id="skills" className="v8-section">
       <div className="v8-inner">
-        <h2 className="v8-title">Skills</h2>
+        <h2 className="v8-title" data-reveal="words"><Words text="Skills" /></h2>
         <p className="v8-lead">Press a skill to see where I used it.{mouse && " You can move them too."}</p>
         <div ref={area} className="v8-chips">
           {USED.map((name, index) => (
@@ -44,7 +45,7 @@ export default function Skills() {
             </motion.button>
           ))}
         </div>
-        <ul className="v8-uses" aria-live="polite">
+        <ul className="v8-uses" data-reveal aria-live="polite">
           {projects.map(({ id, title }) => {
             const on = uses(id, skill);
             return (

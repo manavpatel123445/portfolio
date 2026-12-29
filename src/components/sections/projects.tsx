@@ -43,10 +43,10 @@ function ProjectScene({ project, side }: { project: Project; side: "left" | "rig
   return (
     <article ref={ref} className="relative mx-auto max-w-[1600px] lg:grid lg:min-h-[165vh] lg:grid-cols-12 lg:gap-10 lg:px-10">
       <div className={cn("lg:col-span-5 lg:row-start-1", side === "right" ? "lg:col-start-8" : "lg:col-start-1")}>
-        <div className="flex h-[100svh] flex-col justify-between px-5 pb-16 pt-20 lg:sticky lg:top-0 lg:px-0 lg:pb-10">
-          <div>
-            <h2 className="text-[clamp(2.6rem,5.4vw,5.6rem)] font-extrabold leading-[0.95]">{project.title}</h2>
-            <p className="mt-3 text-sm font-semibold text-white/80">{project.category}</p>
+        <div className="flex h-[100svh] flex-col justify-between px-5 pb-16 pt-20 lg:sticky lg:top-0 lg:px-0 lg:pb-[4.75rem]">
+          <div data-band="top">
+            <h2 data-item className="text-[clamp(2.9rem,min(5.8vw,11svh),6.4rem)] font-extrabold leading-[0.92]">{project.title}</h2>
+            <p data-item className="mt-3 text-base text-white/80">{project.category}</p>
           </div>
           {noKeyboard && <FlatKeys project={project} />}
           <Flow project={project} live={live} />
@@ -68,13 +68,13 @@ function ProjectScene({ project, side }: { project: Project; side: "left" | "rig
             </ProjectDialog>
           </motion.div>
         </div>
-        <div className="mt-10 lg:mt-14">
-          <p className="max-w-[26ch] font-display text-2xl font-semibold leading-snug tracking-tight lg:text-[2rem]">{project.summary}</p>
-          <div className="mt-6 grid gap-6 text-white/85 sm:grid-cols-2">
-            <p className="max-w-[44ch]"><strong className="block text-white">The problem</strong>{project.problem}</p>
-            <p className="max-w-[44ch]"><strong className="block text-white">What I built</strong>{project.part}</p>
+        <div data-reveal className="mt-10 lg:mt-14">
+          <p data-item className="max-w-[24ch] font-display text-[1.75rem] font-bold leading-[1.12] tracking-tight lg:text-[2.6rem]">{project.summary}</p>
+          <div className="mt-6 grid gap-6 text-white/80 sm:grid-cols-2">
+            <p data-item className="max-w-[44ch]"><strong className="block text-white">The problem</strong>{project.problem}</p>
+            <p data-item className="max-w-[44ch]"><strong className="block text-white">What I built</strong>{project.part}</p>
           </div>
-          <div className="mt-8 flex flex-wrap gap-3">
+          <div data-item className="mt-8 flex flex-wrap gap-3">
             <ProjectDialog project={project}><Button size="lg">Read the full story</Button></ProjectDialog>
             {project.live && <Button size="lg" variant="outline" asChild><a href={project.live} target="_blank" rel="noopener">Open it</a></Button>}
             {project.github && <Button size="lg" variant="outline" asChild><a href={project.github} target="_blank" rel="noopener">See the code</a></Button>}
@@ -114,8 +114,8 @@ function Flow({ project, live }: { project: Project; live: boolean }) {
   }, [step, running, live, steps]);
 
   return (
-    <div ref={ref}>
-      <Button variant="outline" className="mb-4 gap-2 border-white/25 bg-black/30" onClick={() => setStep(0)}>
+    <div ref={ref} data-band="bottom">
+      <Button data-item variant="outline" className="mb-4 gap-2 border-white/25 bg-black/30" onClick={() => setStep(0)}>
         <Play size={15} fill="currentColor" />{action}
       </Button>
       <ol className="grid gap-1.5">
@@ -125,16 +125,17 @@ function Flow({ project, live }: { project: Project; live: boolean }) {
           return (
             <li
               key={index}
+              data-item
               aria-current={on ? "step" : undefined}
               style={{ "--key": LAYERS[skill.layer].color } as CSSProperties}
               className={cn(
-                "flex items-baseline gap-3 text-[0.95rem] leading-snug transition-[opacity,transform] duration-300",
-                running && !on && (index < step ? "opacity-80" : "opacity-60"),
-                on && "translate-x-2"
+                "flex items-baseline gap-3 text-[0.95rem] leading-snug transition-[transform,color] duration-300 lg:text-[1.05rem]",
+                running && !on && "text-white/60",
+                on && "translate-x-3 text-white"
               )}
             >
               <span className={cn("size-2.5 shrink-0 rounded-[3px] bg-[var(--key)] transition-shadow duration-300", on && "shadow-[0_0_0_4px_rgba(255,255,255,0.25)]")} />
-              <span><strong>{skill.label}</strong> <span className="text-white/85">{text}</span></span>
+              <span><strong>{skill.label}</strong> <span className={on || !running ? "text-white/90" : undefined}>{text}</span></span>
             </li>
           );
         })}

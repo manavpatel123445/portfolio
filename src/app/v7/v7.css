@@ -4,6 +4,8 @@
   --paper: #f7bcc6;
   --ink: #232069;
   --signal: #e63312;
+  --edge: clamp(1.25rem, 3.2vw, 3rem);
+  --bar: 4rem;
   --font-display: var(--v7-font);
   min-height: 100svh;
   background: var(--paper);
@@ -11,6 +13,7 @@
   font-family: var(--v7-font), serif;
   font-size: 1.0625rem;
   line-height: 1.5;
+  overflow-x: clip;
 }
 html:has(.v7),
 html:has(.v7) body {
@@ -28,54 +31,124 @@ html:has(.v7) body {
   text-wrap: balance;
 }
 
-/* Buttons */
-.v7-button {
-  display: inline-flex;
-  min-height: 3rem;
-  align-items: center;
-  border: 2px solid var(--ink);
-  border-radius: 0.6rem;
-  background: var(--ink);
-  padding: 0 1.15rem;
-  color: #fff;
-  font-weight: 600;
-  transition: background-color 0.2s, color 0.2s, transform 0.15s;
-}
+/* Sizes: one very big thing on each screen, then the sentence, then the small text. */
+.v7 h1 { font-size: clamp(4.4rem, 10.6vw, 11.5rem); line-height: 0.86; letter-spacing: -0.045em; }
+.v7 h2 { font-size: clamp(3.3rem, 8.4vw, 8.4rem); line-height: 0.9; letter-spacing: -0.04em; }
+
+.v7-buttons { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.6rem; }
+.v7-button { display: inline-flex; min-height: 3.25rem; align-items: center; border: 2px solid var(--ink); border-radius: 0.6rem; background: var(--ink); padding: 0 1.4rem; color: #fff; font-weight: 650; transition: background-color 0.2s, color 0.2s, scale 0.15s; }
 .v7-button:hover { background: #38349a; }
 .v7-button.plain { background: transparent; color: var(--ink); }
 .v7-button.plain:hover { background: #fff; }
-.v7-button:active { transform: scale(0.98); }
-.v7-step {
-  display: grid;
-  width: 100%;
-  min-height: 2.75rem;
-  grid-template-columns: 1.6rem 1fr;
-  align-items: center;
-  border-radius: 0.6rem;
-  padding: 0.5rem 0.75rem;
-  text-align: left;
-  transition: background-color 0.2s;
-}
-.v7-step:hover { background: rgb(255 255 255 / 0.4); }
-.v7-step[aria-current] { background: #fff; }
-/* On a phone the step list is far below, so the step also shows under the drawing. */
-.v7-now {
-  position: sticky;
-  bottom: 4.5rem;
-  margin-top: 0.75rem;
-  border-radius: 0.6rem;
-  background: #fff;
-  padding: 0.6rem 0.85rem;
-}
-.v7 a:focus-visible,
-.v7 button:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; border-radius: 0.4rem; }
+.v7-button:active { scale: 0.98; }
+.v7-link { display: inline-flex; min-height: 3rem; align-items: center; font-weight: 650; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.3em; }
+.v7-link:hover { text-decoration-thickness: 4px; }
+.v7 a:focus-visible, .v7 button:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; border-radius: 0.4rem; }
 
-.v7-contact { background: var(--ink); color: #fff; }
+/* The name and the links stay on the screen. */
+.v7-top { position: sticky; top: 0; z-index: 20; height: var(--bar); margin-bottom: calc(var(--bar) * -1); padding-inline: var(--edge); display: flex; align-items: center; justify-content: space-between; gap: 1rem; background: var(--paper); font-weight: 650; white-space: nowrap; }
+.v7-top nav { display: flex; gap: clamp(0.8rem, 2.2vw, 2rem); }
+.v7-top nav a { padding-block: 0.65rem; text-underline-offset: 0.3em; }
+.v7-top nav a:hover { text-decoration: underline; }
+
+/* The first screen. The times are in src/components/v7/hero.tsx. */
+.v7-hero { position: relative; height: 450svh; }
+.v7-stage { position: sticky; top: 0; height: 100svh; overflow: hidden; }
+.v7-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 0.5s; }
+.v7-hero[data-three="true"] canvas { opacity: 1; }
+.v7-flat { display: none; }
+.v7-hello { position: absolute; left: var(--edge); bottom: clamp(5.5rem, 12svh, 8rem); max-width: 44vw; }
+.v7-hello h1 span { display: block; width: fit-content; }
+.v7-role { margin: 1.6rem 0 1.5rem; font-size: clamp(1.2rem, 1.9vw, 1.9rem); font-weight: 550; line-height: 1.2; }
+.v7-say { position: absolute; left: var(--edge); top: 50%; translate: 0 -50%; width: min(38vw, 40rem); visibility: hidden; }
+.v7 .v7-say h2 { font-size: clamp(2.6rem, 5.4vw, 6rem); line-height: 0.94; }
+.v7-say p { margin-top: 1.2rem; max-width: 24ch; font-size: clamp(1.1rem, 1.5vw, 1.5rem); line-height: 1.35; }
+.v7-mask { display: inline-block; overflow: clip; padding: 0.06em 0.05em 0.16em; margin: -0.06em -0.05em -0.16em; }
+.v7-mask > span { display: inline-block; }
+@media (max-width: 899px) and (min-aspect-ratio: 9/10) { .v7-say { width: 40vw; } }
+@media (max-width: 899px) and (max-aspect-ratio: 9/10) {
+  .v7-hello { top: calc(var(--bar) + 1.25rem); bottom: auto; max-width: none; right: var(--edge); }
+  .v7 .v7-hello h1 { font-size: min(21vw, 14svh); }
+  .v7-role { margin: 1rem 0 0.9rem; }
+  .v7-say { top: auto; bottom: 6rem; translate: none; width: auto; right: var(--edge); }
+  .v7 .v7-say h2 { font-size: min(13.5vw, 8svh); }
+  .v7-say p { max-width: none; margin-top: 0.8rem; }
+}
+
+/* A project: the drawing stays while the steps light up. */
+.v7-work { padding-bottom: clamp(4rem, 9vw, 9rem); }
+.v7-long { --real: 0; --come: 1; position: relative; height: calc(100svh + var(--steps) * 42svh + 60svh); }
+.v7-stays { position: sticky; top: 0; height: 100svh; padding: calc(var(--bar) + 1.2svh) var(--edge) 4.6rem; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: clamp(0.8rem, 2.4svh, 1.8rem); }
+.v7-title { display: flex; align-items: end; justify-content: space-between; gap: 0.6rem 3rem; }
+.v7 .v7-title h2 { font-size: min(clamp(3.3rem, 9.6vw, 9.6rem), 17svh); }
+.v7-title p { max-width: 27ch; padding-bottom: 0.4rem; font-size: clamp(1.1rem, 1.6vw, 1.6rem); font-weight: 500; line-height: 1.25; }
+.v7-drawing { min-height: 0; transform: translate3d(0, calc((1 - var(--come)) * 12svh), 0) scale(calc(0.9 + var(--come) * 0.1)); }
+.v7-steps { display: grid; min-height: 2.5em; font-size: clamp(1.35rem, 2.3vw, 2.3rem); font-weight: 650; letter-spacing: -0.015em; line-height: 1.15; }
+.v7-steps li { grid-area: 1 / 1; display: flex; align-items: baseline; justify-content: center; gap: 0.6em; opacity: 0; transform: translate3d(0, 1.1em, 0); transition: opacity 0.22s, transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.v7-steps li[data-gone] { transform: translate3d(0, -1.1em, 0); }
+.v7-steps li[data-on="true"] { opacity: 1; transform: none; transition-delay: 0.08s; }
+.v7-steps b { flex: none; display: grid; place-items: center; width: 1.6em; height: 1.6em; border-radius: 99px; background: var(--signal); color: #fff; font-size: 0.8em; }
+@media (max-width: 479px) { .v7-top { font-size: 0.95rem; } .v7-top nav { gap: 0.7rem; } }
+@media (max-width: 767px) {
+  .v7-title { display: block; }
+  .v7-title p { margin-top: 0.6rem; max-width: 34ch; }
+  .v7-stays { padding-bottom: 4.2rem; }
+  .v7-steps li { justify-content: flex-start; }
+}
+
+/* The result is the main thing, then the problem and my part, then the tools. */
+.v7-facts { display: grid; gap: 2.5rem clamp(2rem, 6vw, 6rem); padding: clamp(2rem, 6vw, 6rem) var(--edge) 0; }
+.v7 .v7-facts h3 { font-size: clamp(2.2rem, 4.6vw, 4.7rem); line-height: 1; letter-spacing: -0.035em; text-wrap: balance; }
+.v7-facts > div:last-child { display: grid; align-content: start; gap: 1.4rem; max-width: 34rem; font-size: 1.2rem; }
+.v7-facts dt { font-weight: 700; }
+.v7-facts .quiet { font-size: 1rem; }
+.v7-facts .v7-buttons { margin-top: 0.6rem; }
+@media (min-width: 900px) { .v7-facts { grid-template-columns: 1.35fr 1fr; } }
+
+.v7-page { padding: clamp(5rem, 11vw, 11rem) var(--edge) 0; scroll-margin-top: calc(var(--bar) * -0.4); }
+.v7-skills { margin-top: clamp(2rem, 4vw, 4rem); }
+.v7-skills > div { display: grid; gap: 0.6rem 2rem; padding-block: clamp(1.4rem, 2.6vw, 2.6rem); border-top: 2.5px solid var(--ink); }
+.v7-skills dt { font-size: 1.2rem; font-weight: 600; }
+.v7-skills dd { display: flex; flex-wrap: wrap; gap: 0.15em 0.85em; font-size: clamp(1.7rem, 3.1vw, 3.2rem); font-weight: 700; letter-spacing: -0.03em; line-height: 1.12; }
+.v7-jobs { margin-top: clamp(2rem, 4vw, 4rem); padding-bottom: clamp(5rem, 11vw, 11rem); }
+.v7-jobs > li { display: grid; gap: 0.4rem 2rem; padding-block: clamp(1.6rem, 3vw, 3rem); border-top: 2.5px solid var(--ink); }
+.v7-jobs > li > p { font-size: 1.2rem; font-weight: 600; }
+.v7 .v7-jobs h3 { font-size: clamp(1.9rem, 3.6vw, 3.7rem); line-height: 1; }
+.v7-jobs h3 + p { margin-top: 0.5rem; font-size: 1.2rem; }
+.v7-jobs ul { margin-top: 1.2rem; display: grid; gap: 0.4rem; max-width: 56ch; list-style: disc; padding-left: 1.2rem; }
+@media (min-width: 900px) { .v7-skills > div, .v7-jobs > li { grid-template-columns: 1fr 3fr; } .v7-skills dt, .v7-jobs > li > p { padding-top: 0.5rem; } }
+
+.v7-contact { background: var(--ink); color: #fff; padding: clamp(5rem, 11vw, 11rem) var(--edge) 7rem; }
+.v7 .v7-contact h2 { max-width: 9ch; }
+.v7-mail { display: block; width: fit-content; max-width: 100%; margin-top: clamp(2rem, 4vw, 4rem); overflow-wrap: anywhere; font-size: clamp(1.35rem, 3.4vw, 3.3rem); font-weight: 550; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
+.v7-contact .v7-buttons { margin-top: 2.2rem; }
 .v7-contact .v7-button { border-color: #fff; background: #fff; color: var(--ink); }
-.v7-contact .v7-button.plain { background: transparent; color: #fff; }
-.v7-contact .v7-button:hover { background: var(--paper); color: var(--ink); }
-.v7 .v7-contact a:focus-visible,
-.v7 .v7-contact button:focus-visible { outline-color: #fff; }
+.v7-contact .v7-button:hover { background: var(--paper); border-color: var(--paper); }
+.v7-credit { margin-top: 4rem; font-size: 1rem; }
+.v7-credit a { text-decoration: underline; text-underline-offset: 0.25em; }
+.v7 .v7-contact a:focus-visible, .v7 .v7-contact button:focus-visible { outline-color: #fff; }
+
+/* Less motion, low screens and no WebGL: a normal page. Keep the first rule the same as PLAIN in src/components/v8/scroll.ts. */
+@media (prefers-reduced-motion: reduce), (max-height: 559px) {
+  .v7-hero { height: auto; }
+  .v7-stage { position: relative; height: auto; min-height: 100svh; display: grid; align-content: end; }
+  .v7-stage canvas { height: 100svh; }
+  .v7-hello { position: relative; left: auto; bottom: auto; right: auto; min-height: calc(100svh - 6rem); display: grid; align-content: center; padding-inline: var(--edge); }
+  .v7-say { position: static; translate: none; visibility: visible; width: auto; padding: 1.5rem var(--edge); }
+  .v7 .v7-say h2 { font-size: clamp(2.2rem, 4vw, 4rem); }
+  .v7-long { height: auto; }
+  .v7-stays { position: static; height: auto; display: block; }
+  .v7-drawing { margin-block: 1.5rem; transform: none; }
+  .v7-drawing svg { height: auto; }
+  .v7-steps { gap: 0.6rem; font-size: 1.2rem; }
+  .v7-steps li { grid-area: auto; justify-content: flex-start; opacity: 1; transform: none; }
+}
+@media (max-height: 559px) {
+  .v7-hello { min-height: 100svh; padding-top: var(--bar); }
+  .v7 .v7-hello h1 { font-size: 22svh; }
+}
+.v7-hero[data-flat="true"] .v7-flat { display: block; position: absolute; right: var(--edge); top: 50%; width: 52vw; height: auto; translate: 0 -50%; border: 2.5px solid var(--ink); border-radius: 1rem; }
+@media (max-width: 899px) { .v7-hero[data-flat="true"] .v7-flat { left: var(--edge); top: 44%; translate: none; width: auto; max-width: calc(100% - var(--edge) * 2); max-height: 22svh; } .v7-hero[data-flat="true"] .v7-hello ~ .v7-say { z-index: 1; } }
 
 /* The drawings. Lines keep the same width at every size. */
 .v7-work svg { fill: var(--ink); font-family: var(--v7-font), serif; }
@@ -103,9 +176,8 @@ html:has(.v7) body {
 .v7-work .pulse.back { animation-direction: reverse; }
 @keyframes v7-pulse { from { stroke-dashoffset: 23; } to { stroke-dashoffset: -101; } }
 
-/* The drawing turns into the real screen from top to bottom */
-.v7-work .real { clip-path: inset(0 0 100% 0 round var(--r)); transition: clip-path 1.1s cubic-bezier(0.65, 0, 0.2, 1); }
-.v7-work[data-real="true"] .real { clip-path: inset(0 0 0 0 round var(--r)); }
+/* The drawing turns into the real screen from top to bottom, with the scroll. */
+.v7-work .real { clip-path: inset(0 0 calc((1 - var(--real)) * 100%) 0 round var(--r)); }
 
 @media (max-width: 767px) {
   .v7-work .ln { stroke-width: 0.8; }
@@ -115,6 +187,6 @@ html:has(.v7) body {
   .v7-work .pulse { stroke-width: 5; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .v7-work .real, .v7-button, .v7-step { transition: none; }
+  .v7-button { transition: none; }
   .v7-work .pulse { animation: none; stroke-dasharray: none; stroke-width: 4; }
 }

@@ -23,8 +23,8 @@ export default function SiteFrame({
   const bare = pathname?.startsWith("/components") ?? false;
 
   if (bare) return <>{children}</>;
-  // Designs V2, V3, V7 and V8 have their own header, footer and background.
-  if (/^\/v[2378](\/|$)/.test(pathname ?? "")) return <>{children}<DesignSwitch /><SampleNotice /></>;
+  // Designs V2, V3, V7, V8, V10 and V11 have their own header, footer and background.
+  if (/^\/v([2378]|1[01])(\/|$)/.test(pathname ?? "")) return <>{children}<DesignSwitch /><SampleNotice /></>;
 
   return (
     <>

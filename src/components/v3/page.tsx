@@ -8,6 +8,7 @@ import projects, { builtWith, type Project } from "@/data/projects";
 import { usePerfProfile } from "@/hooks/use-perf-profile";
 import { useFitName } from "@/lib/use-fit-name";
 import { cn } from "@/lib/utils";
+import Reveal, { Words } from "../motion/reveal";
 import SmoothScroll from "../smooth-scroll";
 import { SOCIALS } from "../social/social-media-icons";
 import { useRide } from "./ride";
@@ -27,6 +28,7 @@ export default function V3Page({ className, family }: { className: string; famil
   return (
     <SmoothScroll>
       <div ref={root} className={cn("v3 relative", className)}>
+        <Reveal />
         <div aria-hidden className="v3-ground fixed inset-0" />
         {ready && !flat && <V3World family={family} onFail={onFail} />}
         <header className="absolute inset-x-0 top-0 z-20 flex items-center justify-between gap-6 px-5 py-5 font-extrabold md:px-10">
@@ -38,7 +40,8 @@ export default function V3Page({ className, family }: { className: string; famil
           </nav>
         </header>
         <main className="relative">
-          <Hero flat={flat} />
+          {/* A new start when the 3D is not there, so the name is measured again. */}
+          <Hero key={String(flat)} flat={flat} />
           <div id="projects">{projects.map((project) => <ProjectSign key={project.id} project={project} flat={flat} />)}</div>
           <Skills flat={flat} />
           <Experience flat={flat} />
@@ -57,8 +60,10 @@ function Hero({ flat }: { flat: boolean }) {
       <h1 ref={name} aria-label={config.author} className={flat ? "order-1 mt-auto flex w-full flex-col whitespace-nowrap pb-24 text-[12vw] text-white md:flex-row md:gap-[0.2em] lg:order-none lg:mt-0 lg:pb-10" : "sr-only"}>
         {config.author.split(" ").map((word, i) => <span key={i} className="w-fit">{word}</span>)}
       </h1>
-      <p className="max-w-[25ch] text-xl font-extrabold leading-tight md:text-3xl">I build mobile apps, the servers behind them, and the websites beside them.</p>
-      {!flat && <p className="mt-3 text-lg font-semibold">Scroll to drive through my work.</p>}
+      <div className="v3-hello">
+        <p>I build mobile apps, the servers behind them, and the websites beside them.</p>
+        {!flat && <p>Scroll to drive through my work.</p>}
+      </div>
     </section>
   );
 }
@@ -73,23 +78,25 @@ function Stop({ id, flat, children }: { id?: string; flat: boolean; children: Re
 }
 
 function ProjectSign({ project, flat }: { project: Project; flat: boolean }) {
-  const facts = [["The problem", project.problem], ["What I built", project.part], ["The result", project.result]];
+  const facts = [["The problem", project.problem], ["What I built", project.part]];
   return (
     <Stop flat={flat}>
       <article className="v3-sign v3-posts">
-        <h2 className="text-[clamp(3.1rem,6.3vw,6.6rem)]">{project.title}</h2>
-        <p className="mt-3 font-semibold">{project.category}</p>
-        <p className="mt-5 max-w-[30ch] text-2xl font-extrabold leading-tight">{project.summary}</p>
-        <dl className="mt-6 grid gap-5 sm:grid-cols-2">
-          {facts.map(([title, text]) => <div key={title}><dt className="font-extrabold">{title}</dt><dd className="max-w-[40ch]">{text}</dd></div>)}
-        </dl>
-        <p className="mt-5"><span className="font-extrabold">Built with</span> {builtWith(project)}</p>
-        {(project.live || project.github) && (
-          <p className="mt-7 flex flex-wrap gap-3">
-            {project.live && <a className="v3-button" href={project.live} target="_blank" rel="noopener">Open it</a>}
-            {project.github && <a className="v3-button" href={project.github} target="_blank" rel="noopener">See the code</a>}
-          </p>
-        )}
+        <h2 data-reveal="words" className="text-[clamp(3.6rem,8vw,8.6rem)]"><Words text={project.title} /></h2>
+        <div data-reveal>
+          <p data-item className="mt-4 max-w-[28ch] text-2xl font-extrabold leading-tight">{project.summary}</p>
+          <p data-item className="v3-result"><span className="sr-only">The result: </span>{project.result}</p>
+          <dl className="mt-6 grid gap-5 sm:grid-cols-2">
+            {facts.map(([title, text]) => <div key={title} data-item><dt className="font-extrabold">{title}</dt><dd className="max-w-[40ch]">{text}</dd></div>)}
+          </dl>
+          <p data-item className="mt-5 text-base">Built with {builtWith(project)}</p>
+          {(project.live || project.github) && (
+            <p data-item className="mt-7 flex flex-wrap gap-3">
+              {project.live && <a className="v3-button" href={project.live} target="_blank" rel="noopener">Open it</a>}
+              {project.github && <a className="v3-button" href={project.github} target="_blank" rel="noopener">See the code</a>}
+            </p>
+          )}
+        </div>
       </article>
       {flat && (
         // eslint-disable-next-line @next/next/no-img-element
@@ -103,13 +110,13 @@ function Skills({ flat }: { flat: boolean }) {
   return (
     <Stop id="skills" flat={flat}>
       <div className="v3-sign v3-white v3-posts">
-        <h2 className="text-[clamp(3.1rem,6.3vw,6.6rem)]">What I work with</h2>
-        <dl className="mt-7 grid gap-6">
+        <h2 data-reveal="words" className="text-[clamp(3.1rem,6.3vw,6.6rem)]"><Words text="What I work with" /></h2>
+        <dl data-reveal className="mt-8 grid gap-7">
           {(Object.keys(LAYERS) as Layer[]).map((layer) => (
             <div key={layer} className="grid grid-cols-[1.1rem_1fr] gap-x-4">
               <span aria-hidden className="row-span-2 rounded-[4px]" style={{ background: LAYERS[layer].color }} />
-              <dt className="text-2xl font-black leading-tight tracking-tight">{LAYERS[layer].label}</dt>
-              <dd className="font-semibold">{Object.values(SKILLS).filter((skill) => skill.layer === layer).map((skill) => skill.label).join(", ")}</dd>
+              <dt className="font-bold leading-tight">{LAYERS[layer].label}</dt>
+              <dd className="mt-1 text-[1.45rem] font-black leading-[1.15] tracking-tight">{Object.values(SKILLS).filter((skill) => skill.layer === layer).map((skill) => skill.label).join(", ")}</dd>
             </div>
           ))}
         </dl>
@@ -122,12 +129,12 @@ function Experience({ flat }: { flat: boolean }) {
   return (
     <Stop id="experience" flat={flat}>
       <div className="v3-sign v3-white">
-        <h2 className="text-[clamp(3.1rem,6.3vw,6.6rem)]">Experience</h2>
-        <p className="mt-5 max-w-[42ch] text-xl font-semibold leading-snug">{config.about}</p>
+        <h2 data-reveal="words" className="text-[clamp(3.1rem,6.3vw,6.6rem)]"><Words text="Experience" /></h2>
+        <p className="mt-5 max-w-[46ch] leading-snug">{config.about}</p>
       </div>
       <ol className="mt-12 grid gap-12">
         {EXPERIENCE.map((job) => (
-          <li key={job.id}>
+          <li key={job.id} data-reveal>
             <p className="v3-plate">{job.periods.map(({ start, end }) => `${start} to ${end === "Present" ? "now" : end}`).join(", ")}</p>
             <div className="v3-sign">
               <h3 className="text-4xl lg:text-5xl">{job.title}</h3>
