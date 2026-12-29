@@ -103,3 +103,11 @@ body.day8{--night:#faf6ee;--warm:#191713}
 .projects9 a{display:block;width:fit-content;margin-top:25px;border-bottom:2px solid var(--orange);padding-bottom:4px}
 @media(max-width:760px){.projects9 article{grid-template-columns:1fr;gap:24px}.projects9 p{font-size:16px}#label8{font-size:10px}.name9{margin:0}}
 @media(max-height:700px){#label8{display:none}#dots8{top:86%}#count8{top:16%}}
+
+.contribution{margin:22px 0 18px;border-top:1px solid #8886;padding-top:4px}
+.contribution dt{font:600 16px/1.4 var(--body);margin:15px 0 5px;letter-spacing:-.015em}
+.contribution dt::before{content:"";display:inline-block;background:var(--orange);width:7px;height:7px;border-radius:50%;vertical-align:middle;margin-right:9px}
+.contribution dd{font:400 16px/1.55 var(--body);opacity:.85;margin:0;max-width:56ch}
+.project-skills{display:flex;gap:7px;flex-wrap:wrap;padding:0;margin:0 0 22px;list-style:none}
+.project-skills li{font:500 13px/1.4 var(--body);padding:5px 11px;border:1px solid #8888;border-radius:20px}
+@media(max-width:760px){.contribution dd{font-size:15px}.project-skills li{font-size:12px}}
