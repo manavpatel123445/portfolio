@@ -22,7 +22,7 @@ const config = {
   site: "https://manavpatel123445.github.io",
   // Set to false when every sample is replaced.
   showSampleNotice: true,
-  // The V1 / V2 / V3 / V7 / V8 buttons. Set to false when you have chosen a design.
+  // The V1 to V12 buttons on the older designs. V12, the home page, never shows them.
   showDesignSwitch: true,
   social: {
     github: "https://github.com/manavpatel123445",

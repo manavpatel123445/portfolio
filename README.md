@@ -28,9 +28,9 @@ In `projects.tsx`, a project with a `flow` gets a full screen, and the keyboard 
 
 Keep this for your best 2 or 3. Projects without a `flow` go in the "More work" list.
 
-## Five designs: V1, V2, V3, V7 and V8
+## The designs. V12 is the home page
 
-- V1 is the dark design with the 3D keyboard. It opens at `/`. Its files are in `src/components/sections` and `src/components/keyboard`.
+- V1 is the dark design with the 3D keyboard. It opens at `/v1`. Its files are in `src/components/sections` and `src/components/keyboard`.
 - V2 is the bright design with the 3D phone, computer, server and database. It opens at `/v2`. Its files are in `src/components/v2` and `src/app/v2`.
 - V3 is a drive through a small 3D town, from morning to night. It opens at `/v3`. Its files are in `src/components/v3` and `src/app/v3`.
 - V7 is an illustrated manual: blue line drawings on pink paper. It opens with a phone, a screen and a server drawn in 3D lines (`hero.tsx`, `machine.ts`), and scrolling puts them together. Each drawing turns into the real screen. It opens at `/v7`. Its files are in `src/components/v7` and `src/app/v7`.
@@ -38,7 +38,7 @@ Keep this for your best 2 or 3. Projects without a `flow` go in the "More work" 
 - V8 is a round wall with one real screen for each project. People can turn it. When you scroll, the first screen changes into a website, a server and an app (`intro.tsx`), and then the projects change like scenes (`film.tsx`). It has two colours and a little of a third. Each project has its own story page. It opens at `/v8`. Its files are in `src/components/v8` and `src/app/v8`.
 - V9 is plain files (no build) in `public/v9`. It opens at `/v9/`. It uses the project pictures in `public/assets/v2`.
 - All designs except V9 share one scroll reveal, `src/components/motion/reveal.tsx`. Put `data-reveal` on a group and its parts come in one after the other. It is off for people who ask for less motion.
-- The V1 to V12 buttons are only for comparing. Set `showDesignSwitch` to `false` in `src/data/config.ts` to remove them.
+- The V1 to V12 buttons are only for comparing. They show on the older designs, not on V12. Set `showDesignSwitch` to `false` in `src/data/config.ts` to remove them.
 
 V2 shows its project screens from `public/assets/v2`. For a new project, add `your-id-phone.webp` (696 x 1636) or `your-id-web.webp` (1450 x 1000), then add the id to `PHONE_SCREENS`, `WEB_SCREENS` and `BACKEND` at the top of `src/components/v2/scene.tsx`, and a background colour to `TINTS` in `src/components/v2/page.tsx`.
 
@@ -73,11 +73,11 @@ One phone stays on the screen for the whole page. The order and the length of th
 
 ## V12: the same desk
 
-Your true story, in one 3D room. The sun, the clock and the things on the desk move while you scroll: the first project (17 July 2025), the hard day (23 September 2025, 11 fixes from 16:34 to 19:00), the plan (27 November 2026) and today. At the end, the clock shows the visitor's own time. It opens at `/v12`.
+Your true story, in one 3D room. The sun, the clock and the things on the desk move while you scroll: the first project (17 July 2025), the hard day (23 September 2025, 11 fixes from 16:34 to 19:00), the plan (27 November 2026) and today. At the end, the clock shows the visitor's own time. It is the home page, `/`. The old address `/v12` still works.
 
 - Your words: `src/data/me.ts`. The projects: `src/data/projects.tsx`.
 - Every date and time is from the history of your repositories on GitHub. If you change one, change it in `me.ts` and in `src/components/v12/scenes.ts`.
-- The scenes (camera, light, sun, clock): `src/components/v12/scenes.ts`. The 3D room: `src/components/v12/room.ts`. The scroll: `src/components/v12/story.tsx`. The look: `src/app/v12/v12.css`.
+- The scenes (camera, light, sun, clock): `src/components/v12/scenes.ts`. The 3D room: `src/components/v12/room.ts`. The scroll: `src/components/v12/story.tsx`. The look: `src/app/(home)/v12.css`.
 - The room and its five lights were made in Blender. The scripts are in `tools/v12`. Run `room.py`, then `pack.py`, then `ship.mjs`. The small files are in `public/assets/v12`.
 - Only the sun is worked out live. All other light is saved in the pictures, so the page stays fast.
 - People who ask for less motion, very low screens, and browsers without WebGL get one still picture for each scene (`still-*.webp`).

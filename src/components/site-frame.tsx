@@ -1,38 +1,28 @@
 "use client";
 
-import { usePathname } from "next/navigation";
 import Header from "@/components/header/header";
 import Footer from "@/components/footer/footer";
 import AppOverlays from "@/components/app-overlays";
 import DesignSwitch from "@/components/design-switch";
 import SampleNotice from "@/components/sample-notice";
+import { usePage } from "@/lib/use-page";
 
-/**
- * Wraps the app shell. The `/components*` showcase routes are rendered
- * "bare" (no header / footer / decorative overlays) so the component
- * galleries can be judged in isolation. Everything else gets full chrome.
- */
-export default function SiteFrame({
-  children,
-  githubStars,
-}: {
-  children: React.ReactNode;
-  githubStars?: React.ReactNode;
-}) {
-  const pathname = usePathname();
-  const bare = pathname?.startsWith("/components") ?? false;
-
-  if (bare) return <>{children}</>;
-  // Designs V2, V3, V7, V8, V10, V11 and V12 have their own header, footer and background.
-  if (/^\/v([2378]|1[012])(\/|$)/.test(pathname ?? "")) return <>{children}<DesignSwitch />{/* V12 has no sample content. */ !pathname?.startsWith("/v12") && <SampleNotice />}</>;
-
-  return (
-    <>
-      <Header githubStars={githubStars} />
-      {children}
-      <Footer />
-      <AppOverlays />
-      <DesignSwitch />
-    </>
-  );
+/** Adds the parts around each page. Visitors start on V12 at "/", which has everything it needs and gets nothing extra. */
+export default function SiteFrame({ children }: { children: React.ReactNode }) {
+  const page = usePage();
+  // V1 and the resume share one header, footer and background.
+  if (page === "/v1" || page === "/resume") {
+    return (
+      <>
+        <Header />
+        {children}
+        <Footer />
+        <AppOverlays />
+        <DesignSwitch />
+      </>
+    );
+  }
+  // Designs V2, V3, V7, V8, V10 and V11 have their own. They still have sample content.
+  if (/^\/v([2378]|1[01])(\/|$)/.test(page)) return <>{children}<DesignSwitch /><SampleNotice /></>;
+  return <>{children}</>;
 }

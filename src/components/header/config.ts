@@ -3,22 +3,22 @@ import { Link } from "@/types";
 const links: Link[] = [
   {
     title: 'Home',
-    href: '/',
+    href: '/v1',
     thumbnail: '/assets/nav/home.png'
   },
   {
     title: 'Projects',
-    href: '/#projects',
+    href: '/v1#projects',
     thumbnail: '/assets/nav/projects.png'
   },
   {
     title: 'Skills',
-    href: '/#skills',
+    href: '/v1#skills',
     thumbnail: '/assets/nav/skills.png'
   },
   {
     title: 'Experience',
-    href: '/#experience',
+    href: '/v1#experience',
     thumbnail: '/assets/nav/experience.png'
   },
   {
@@ -28,7 +28,7 @@ const links: Link[] = [
   },
   {
     title: 'Contact',
-    href: '/#contact',
+    href: '/v1#contact',
     thumbnail: '/assets/nav/contact.png'
   }
 ];

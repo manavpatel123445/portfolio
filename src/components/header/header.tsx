@@ -2,7 +2,7 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePage } from "@/lib/use-page";
 import styles from "./style.module.scss";
 import { opacity, background } from "./anim";
 import Nav from "./nav";
@@ -20,7 +20,7 @@ interface HeaderProps {
 
 const Header = ({ loader, githubStars }: HeaderProps) => {
   const [isActive, setIsActive] = useState<boolean>(false);
-  const isHome = usePathname() === "/";
+  const isHome = usePage() === "/v1";
   return (
     <motion.header
       className={cn(
@@ -53,7 +53,7 @@ const Header = ({ loader, githubStars }: HeaderProps) => {
       >
       </div> */}
       <div className={cn(styles.bar, "flex items-center justify-between")}>
-        <Link href="/" className="flex items-center justify-center">
+        <Link href="/v1" className="flex items-center justify-center">
           <Button variant={"link"} className="text-md">
             {config.author}
           </Button>

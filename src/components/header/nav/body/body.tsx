@@ -26,11 +26,11 @@ export default function Body({
   setIsActive,
 }: BodyProps) {
   const params = useParams();
-  const [currentHref, setCurrentHref] = useState("/");
+  const [currentHref, setCurrentHref] = useState("/v1");
   useEffect(() => {
     if (typeof window === "undefined") return;
     const { pathname, hash } = window.location;
-    setCurrentHref(pathname + hash);
+    setCurrentHref(pathname.replace(/(.)\/$/, "$1") + hash);
   }, [params]);
 
   const getChars = (word: string) => {

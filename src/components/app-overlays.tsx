@@ -1,15 +1,14 @@
 "use client";
 
-import { usePathname } from "next/navigation";
 import Particles from "@/components/Particles";
 import RemoteCursors from "@/components/realtime/remote-cursors";
 import SampleNotice from "@/components/sample-notice";
 import MotionNudge from "@/components/motion-nudge";
 import { usePerfProfile } from "@/hooks/use-perf-profile";
+import { usePage } from "@/lib/use-page";
 
 export default function AppOverlays() {
-  const pathname = usePathname();
-  const isHome = pathname === "/";
+  const isHome = usePage() === "/v1";
 
   const { particleCount, maxDpr, disableDecorative } = usePerfProfile();
 

@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Reveal from "@/components/motion/reveal";
 import SmoothScroll from "@/components/smooth-scroll";
 import AnimatedBackground from "@/components/animated-background";
@@ -7,6 +8,9 @@ import ProjectsSection from "@/components/sections/projects";
 import SkillsSection from "@/components/sections/skills";
 import ExperienceSection from "@/components/sections/experience";
 import ContactSection from "@/components/sections/contact";
+
+// Search engines should list only one design.
+export const metadata: Metadata = { robots: { index: false, follow: true } };
 
 export default function MainPage() {
   return (

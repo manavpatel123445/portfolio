@@ -4,7 +4,7 @@ import { config } from "@/data/config";
 import { usePage } from "@/lib/use-page";
 import { cn } from "@/lib/utils";
 
-const DESIGNS = [["V1", "/"], ["V2", "/v2"], ["V3", "/v3"], ["V7", "/v7"], ["V8", "/v8"], ["V9", "/v9/index.html"], ["V10", "/v10"], ["V11", "/v11"], ["V12", "/v12"]];
+const DESIGNS = [["V1", "/v1"], ["V2", "/v2"], ["V3", "/v3"], ["V7", "/v7"], ["V8", "/v8"], ["V9", "/v9/index.html"], ["V10", "/v10"], ["V11", "/v11"], ["V12", "/"]];
 
 /** Lets you compare the designs. Turn it off in config.ts when you have chosen one. */
 export default function DesignSwitch() {

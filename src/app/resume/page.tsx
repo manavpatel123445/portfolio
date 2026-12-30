@@ -4,12 +4,13 @@ import { EDUCATION, EXPERIENCE, LAYERS, SKILLS, type Layer } from "@/data/consta
 import projects from "@/data/projects";
 import ResumeView from "./resume-view";
 
-export const metadata: Metadata = { title: `Resume | ${config.author}`, description: config.about };
+// It still has sample jobs. Remove `robots` when they are real.
+export const metadata: Metadata = { title: `Resume | ${config.author}`, description: config.about, robots: { index: false, follow: true } };
 
 export default function ResumePage() {
   return (
     <ResumeView
-      back="/"
+      back="/v1"
       about={config.about}
       skills={(Object.keys(LAYERS) as Layer[]).map((layer) => ({
         title: LAYERS[layer].label,
