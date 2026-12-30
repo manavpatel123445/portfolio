@@ -84,7 +84,7 @@ function Name() {
 function Top() {
   return (
     <header className="absolute inset-x-0 top-0 z-20 flex items-center justify-between gap-6 px-5 py-5 font-bold md:px-10">
-      <Link href="/v2">{config.author}</Link>
+      <Link href="/">{config.author}</Link>
       <nav className="flex gap-7">
         {LINKS.map(([title, href]) => (
           <Link key={title} href={href} className={cn("v2-link py-1", title !== "Resume" && title !== "Contact" && "hidden md:block")}>{title}</Link>
