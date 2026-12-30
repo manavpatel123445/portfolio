@@ -1,9 +1,0 @@
-/* Staggered reveal. --p goes from 0 to 1 while you scroll (see reveal.tsx). */
-[data-r] { --left: calc(1 - var(--p, 1)); }
-[data-r="rise"] { opacity: var(--p, 1); transform: translate3d(0, calc(var(--left) * 3.5rem), 0); }
-[data-r="side"] { opacity: var(--p, 1); transform: translate3d(calc(var(--left) * 5rem), 0, 0); }
-[data-r="picture"] { clip-path: inset(calc(var(--left) * 42%) calc(var(--left) * 12%) 0 round 1rem); transform: translate3d(0, calc(var(--left) * 5rem), 0) scale(calc(1.06 - var(--p, 1) * 0.06)); }
-[data-r="words"] { transform: translate3d(0, calc(var(--left) * 118%), 0); }
-.reveal-mask { display: inline-block; overflow: clip; vertical-align: bottom; padding: 0.12em 0.04em 0.2em; margin: -0.12em -0.04em -0.2em; }
-.reveal-mask > * { display: inline-block; }
-@media print { [data-r] { opacity: 1 !important; transform: none !important; clip-path: none !important; } }
