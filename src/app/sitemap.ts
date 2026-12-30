@@ -7,6 +7,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     { url: config.site, changeFrequency: "monthly", priority: 1 },
     { url: `${config.site}/resume`, changeFrequency: "monthly", priority: 0.8 },
-    { url: `${config.site}/v9/`, changeFrequency: "monthly", priority: 0.8 },
   ];
 }

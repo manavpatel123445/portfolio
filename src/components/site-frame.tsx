@@ -4,8 +4,6 @@ import { usePathname } from "next/navigation";
 import Header from "@/components/header/header";
 import Footer from "@/components/footer/footer";
 import AppOverlays from "@/components/app-overlays";
-import DesignSwitch from "@/components/design-switch";
-import SampleNotice from "@/components/sample-notice";
 
 /**
  * Wraps the app shell. The `/components*` showcase routes are rendered
@@ -23,8 +21,6 @@ export default function SiteFrame({
   const bare = pathname?.startsWith("/components") ?? false;
 
   if (bare) return <>{children}</>;
-  // Designs V2, V3, V7, V8, V10 and V11 have their own header, footer and background.
-  if (/^\/v([2378]|1[01])(\/|$)/.test(pathname ?? "")) return <>{children}<DesignSwitch /><SampleNotice /></>;
 
   return (
     <>
@@ -32,7 +28,6 @@ export default function SiteFrame({
       {children}
       <Footer />
       <AppOverlays />
-      <DesignSwitch />
     </>
   );
 }
