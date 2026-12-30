@@ -38,7 +38,7 @@ Keep this for your best 2 or 3. Projects without a `flow` go in the "More work" 
 - V8 is a round wall with one real screen for each project. People can turn it. When you scroll, the first screen changes into a website, a server and an app (`intro.tsx`), and then the projects change like scenes (`film.tsx`). It has two colours and a little of a third. Each project has its own story page. It opens at `/v8`. Its files are in `src/components/v8` and `src/app/v8`.
 - V9 is plain files (no build) in `public/v9`. It opens at `/v9/`. It uses the project pictures in `public/assets/v2`.
 - All designs except V9 share one scroll reveal, `src/components/motion/reveal.tsx`. Put `data-reveal` on a group and its parts come in one after the other. It is off for people who ask for less motion.
-- The V1 / V2 / V3 / V7 / V8 buttons are only for comparing. Set `showDesignSwitch` to `false` in `src/data/config.ts` to remove them.
+- The V1 to V12 buttons are only for comparing. Set `showDesignSwitch` to `false` in `src/data/config.ts` to remove them.
 
 V2 shows its project screens from `public/assets/v2`. For a new project, add `your-id-phone.webp` (696 x 1636) or `your-id-web.webp` (1450 x 1000), then add the id to `PHONE_SCREENS`, `WEB_SCREENS` and `BACKEND` at the top of `src/components/v2/scene.tsx`, and a background colour to `TINTS` in `src/components/v2/page.tsx`.
 
@@ -70,6 +70,17 @@ The website is at https://manavpatel123445.github.io. GitHub Pages shows the fil
 Everything is in `src/data/game-developer.ts`: name, email, links, games, numbers, code and jobs. The three games there are samples. To show a real game, put a tall phone recording (720 x 1560, mp4) and one picture from it (jpg, same name) in `public/assets/v10`, and use that name as the `id` of the game. The scene "Runs fast" shows one game with few frames and then with all of them, so its video needs 60 frames each second.
 
 One phone stays on the screen for the whole page. The order and the length of the scenes are in `src/components/v10/plan.ts`.
+
+## V12: the same desk
+
+Your true story, in one 3D room. The sun, the clock and the things on the desk move while you scroll: the first project (17 July 2025), the hard day (23 September 2025, 11 fixes from 16:34 to 19:00), the plan (27 November 2026) and today. At the end, the clock shows the visitor's own time. It opens at `/v12`.
+
+- Your words: `src/data/me.ts`. The projects: `src/data/projects.tsx`.
+- Every date and time is from the history of your repositories on GitHub. If you change one, change it in `me.ts` and in `src/components/v12/scenes.ts`.
+- The scenes (camera, light, sun, clock): `src/components/v12/scenes.ts`. The 3D room: `src/components/v12/room.ts`. The scroll: `src/components/v12/story.tsx`. The look: `src/app/v12/v12.css`.
+- The room and its five lights were made in Blender. The scripts are in `tools/v12`. Run `room.py`, then `pack.py`, then `ship.mjs`. The small files are in `public/assets/v12`.
+- Only the sun is worked out live. All other light is saved in the pictures, so the page stays fast.
+- People who ask for less motion, very low screens, and browsers without WebGL get one still picture for each scene (`still-*.webp`).
 
 ## V11: the games build themselves
 
