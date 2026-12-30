@@ -12,7 +12,7 @@ export default function Story({ project }: { project: Project }) {
   return (
     <main>
       <header className="v8-open v8-dark">
-        <nav aria-label="Page" className="v8-nav"><Link href="/v8">{config.author}</Link><Link href="/v8#work">All work</Link></nav>
+        <nav aria-label="Page" className="v8-nav"><Link href="/">{config.author}</Link><Link href="/#work">All work</Link></nav>
         <h1 className="v8-title">{title}</h1>
         <p className="v8-sum">{summary}</p>
         <p className="v8-buttons">
@@ -57,7 +57,7 @@ export default function Story({ project }: { project: Project }) {
         </div>
       </section>
 
-      <Link href={`/v8/${next.id}`} className="v8-next">
+      <Link href={`/${next.id}`} className="v8-next">
         <span>Next project</span><strong className="v8-title">{next.title}</strong>
       </Link>
     </main>

@@ -136,7 +136,7 @@ export default function Wall() {
             const far = distance(index, front);
             return (
               <Link
-                key={id} ref={(node) => { cards.current[index] = node; }} href={`/v8/${id}`} draggable={false} tabIndex={far ? -1 : 0} aria-hidden={far > 0}
+                key={id} ref={(node) => { cards.current[index] = node; }} href={`/${id}`} draggable={false} tabIndex={far ? -1 : 0} aria-hidden={far > 0}
                 aria-label={`${title}: read the story`} data-front={far === 0}
                 onClick={(event) => { if (far) { event.preventDefault(); go(wrap(index - front) <= COUNT / 2 ? far : -far); } }}
                 className="v8-card" style={{ transform: `rotateY(${-index * STEP}deg) translateZ(calc(var(--r) * -1))` }}
@@ -149,7 +149,7 @@ export default function Wall() {
       </div>
       <div className="v8-turn">
         <button type="button" onClick={() => go(-1)} aria-label="Project before"><ArrowLeft aria-hidden /></button>
-        <Link href={`/v8/${WALL[front].id}`} className="v8-now">{WALL[front].title}</Link>
+        <Link href={`/${WALL[front].id}`} className="v8-now">{WALL[front].title}</Link>
         <button type="button" onClick={() => go(1)} aria-label="Next project"><ArrowRight aria-hidden /></button>
       </div>
     </div>

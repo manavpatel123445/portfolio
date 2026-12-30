@@ -50,7 +50,7 @@ export default function Skills() {
             const on = uses(id, skill);
             return (
               <li key={id}>
-                <Link href={`/v8/${id}`} data-on={on}>
+                <Link href={`/${id}`} data-on={on}>
                   <strong>{title}</strong><span>{on ? `Uses ${skill}` : `No ${skill} here`}</span>
                 </Link>
               </li>

@@ -22,8 +22,8 @@ const config = {
   site: "https://manavpatel123445.github.io",
   // Set to false when every sample is replaced.
   showSampleNotice: true,
-  // The V1 / V2 / V3 / V7 / V8 buttons. Set to false when you have chosen a design.
-  showDesignSwitch: true,
+  // The small buttons that try other colours. Set to false when you have chosen.
+  showColourButtons: true,
   social: {
     github: "https://github.com/manavpatel123445",
     linkedin: "",

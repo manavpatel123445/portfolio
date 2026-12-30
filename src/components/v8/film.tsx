@@ -146,7 +146,7 @@ export default function Film() {
                 </div>
                 <p className="v8-built">Built with {builtWith(project)}</p>
                 <p className="v8-buttons">
-                  <Link href={`/v8/${id}`} className="v8-button">Read the story<span className="sr-only"> of {title}</span></Link>
+                  <Link href={`/${id}`} className="v8-button">Read the story<span className="sr-only"> of {title}</span></Link>
                   {live && <a href={live} target="_blank" rel="noopener" className="v8-button plain">Open {title}</a>}
                   {github && <a href={github} target="_blank" rel="noopener" className="v8-button plain">See the code</a>}
                 </p>
