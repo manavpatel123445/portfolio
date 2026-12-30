@@ -32,7 +32,7 @@ export default function V3Page({ className, family }: { className: string; famil
         <div aria-hidden className="v3-ground fixed inset-0" />
         {ready && !flat && <V3World family={family} onFail={onFail} />}
         <header className="absolute inset-x-0 top-0 z-20 flex items-center justify-between gap-6 px-5 py-5 font-extrabold md:px-10">
-          <Link href="/v3" className="v3-link">{config.author}</Link>
+          <Link href="/" className="v3-link">{config.author}</Link>
           <nav className="flex gap-7">
             {LINKS.map(([title, href]) => (
               <Link key={title} href={href} className={cn("v3-link py-1", title !== "Resume" && title !== "Contact" && "hidden md:block")}>{title}</Link>

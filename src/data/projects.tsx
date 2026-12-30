@@ -63,7 +63,7 @@ const projects: Project[] = [
     id: "camera", title: "Camera Rental", category: "Website and backend", src: "/assets/v2/camera-web.webp",
     summary: "A shop where people rent cameras, lenses and accessories by the day.",
     layers: ["web", "backend"], stack: [S.REACT, S.TS, S.TAILWIND, S.NODEJS, S.EXPRESS, S.MONGODB],
-    color: "#0b4fc4",
+    color: "#0b4fc4", live: "https://camera-rental-one.vercel.app",
     // Its code has real passwords in backend/.env. Change those passwords and delete the file, then remove the // below.
     // github: "https://github.com/manavpatel123445/Camera-Rental",
     flow: { action: "Rent a camera", steps: [
