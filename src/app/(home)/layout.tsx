@@ -8,7 +8,7 @@ const display = Lilita_One({ subsets: ["latin"], weight: "400", variable: "--v10
 const sans = Onest({ subsets: ["latin"], variable: "--v10-sans", display: "swap" });
 
 const title = `${developer.name} | Unity mobile game developer`;
-export const metadata: Metadata = { title: { absolute: title }, description: developer.intro, openGraph: { title, description: developer.intro }, robots: { index: false, follow: true } };
+export const metadata: Metadata = { title: { absolute: title }, description: developer.intro, openGraph: { title, description: developer.intro } };
 
 export default function Layout({ children }: { children: React.ReactNode }) {
   return <div className={cn("v10", display.variable, sans.variable)}>{children}</div>;
