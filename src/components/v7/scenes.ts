@@ -50,8 +50,8 @@ export const SCENES: Record<string, Scene> = {
     },
     action: "Buy a ticket",
     steps: [
-      { at: "web", text: "A buyer picks a ticket and a date." },
-      { at: "api", text: "The server checks the price and what is left.", via: ["-b"] },
+      { at: "web", text: "A buyer picks a day and a ticket." },
+      { at: "api", text: "The server checks the price and holds the ticket.", via: ["-b"] },
       { at: "api", text: "Stripe takes the payment and sends a signed message." },
       { at: "db", text: "The sale and the QR ticket are saved together.", via: ["a"] },
       { at: "web", text: "The ticket is on the buyer’s page.", via: ["-a", "b"] },

@@ -30,22 +30,19 @@ const GearLoopWeb = () => (
   </>
 );
 
+const EVENTS = [["Riverfront Live", "19:00, Ahmedabad", "Fri", "1"], ["Hands in clay", "10:30, Pune", "Sat", "2"], ["Folk in the square", "17:30, Kolkata", "Sat", "2"], ["Brass after work", "19:30, Mumbai", "Mon", "4"], ["Basement tapes", "20:30, Ahmedabad", "Tue", "5"]];
+const DAYS = ["Today 30", "Thu 31", "Fri 1", "Sat 2", "Sun 3", "Mon 4", "Tue 5", "Wed 6", "Thu 7", "Fri 8", "Sat 9", "Sun 10", "Mon 11", "Tue 12"];
 const EventifyWeb = () => (
-  <>
-    {[[610, 90, 26], [690, 150, 14], [822, 108, 34], [585, 420, 20], [770, 430, 40], [670, 520, 16], [850, 520, 22], [500, 160, 12], [390, 540, 18]].map(([x, y, r]) => <circle key={x} className="ln" cx={x} cy={y} r={r} />)}
-    <path className="ln" d="M77 28l14 14M91 28L77 42" /><T x={105} y={40} s={14.5} b>EventifyX</T>
-    <Box x={298} y={21} w={229} h={29} /><Box x={299} y={24} w={49} h={23} r={7} />{[["Home", 323], ["Events", 378], ["Create", 429], ["Contact", 485]].map(([a, x]) => <T key={a} x={Number(x)} y={39} s={10.5} b m>{a}</T>)}
-    <Box x={661} y={22} w={25} h={26} /><circle className="ln" cx={673.5} cy={35} r={4} /><T x={707} y={39} s={11} b>Log In</T><Box x={755} y={22} w={70} h={26} /><T x={790} y={39} s={11} b m>Join Now</T>
-    <Box x={67} y={79} w={196} h={25} r={12} /><path className="ln" d="M80 86v11M75 91.5h11" /><T x={93} y={95.5} s={9.5} b>Transforming your Event Experiences</T>
-    <T x={67} y={178} s={53} b>Discover</T><T x={67} y={244} s={53} b>Extraordinary</T><T x={67} y={309} s={53} b>Experiences</T>
-    <T x={67} y={356} s={13}>Join millions of people discovering events, festivals, and</T><T x={67} y={380} s={13}>workshops tailored to your soul’s calling.</T>
-    <Box x={67} y={417} w={157} h={44} r={22} /><T x={145} y={443} s={13} b m>Start Exploring</T><Box x={234} y={417} w={182} h={44} r={22} /><path className="ln" d="M262 433v11l9-5.500z" /><T x={341} y={443} s={13} b m>Watch How it Works</T>
-    {[80, 98, 116, 134, 152, 166].map((x) => <circle key={x} className="ln paper" cx={x} cy={505} r={12} />)}<T x={192} y={509} s={9.5} b>Trusted by event creators globally</T>
-    <path className="ln" d="M570 293H710M570 306H710" />
-    {[[445, 281, 125, "Connect", "12.5k Joined"], [710, 263, 148, "Secure payments", "Verified Merchant"]].map(([x, y, w, a, b]) => (
-      <g key={a}><rect className="ln paper" x={x} y={y} width={w} height={61} rx={14} /><Box x={Number(x) + 17} y={Number(y) + 16} w={29} h={29} r={7} /><T x={Number(x) + 56} y={Number(y) + 27} s={8} b>{a}</T><T x={Number(x) + 56} y={Number(y) + 41} s={9.5} b>{b}</T></g>
-    ))}
-  </>
+  <g transform="scale(1.009)">
+    <T x={30} y={30} s={19} b>EventifyX</T><Box x={130} y={7} w={399} h={33} r={3} /><circle className="ln" cx={145} cy={22.500} r={4.500} /><path className="ln" d="M148.500 26l4 4" /><T x={164} y={27.500} s={11.500}>Search events, places, cities</T>
+    <T x={646} y={27.500} s={11.500} b>All cities</T><T x={755} y={27.500} s={11.500} b>Saved</T><Box x={807} y={8} w={54} h={31} r={3} /><T x={834} y={27.500} s={11} b m>Log in</T><path className="ln" d="M0 48H892M0 82.500H892M0 324.500H892" />
+    {[["All events", 30], ["Music", 98], ["Festival", 145], ["Night", 202], ["Workshop", 248], ["Theatre", 316], ["My tickets", 720], ["Host an event", 791]].map(([a, x]) => <T key={a} x={Number(x)} y={68.500} s={10.500} b>{a}</T>)}
+    <T x={30} y={149} s={26} b>Which day are you free?</T><T x={30} y={176} s={12}>Press a day to see its events. The price you see is the price</T><T x={30} y={195} s={12}>you pay.</T>
+    <path className="ln paper" d="M568 103L753 115L749 212L564 200Z" /><path className="ln paper thick" d="M550 146L754 128L761 211L555 227Z" /><path className="ln" d="M698 133L704 215" strokeDasharray="3 3" /><T x={560} y={164} s={16} b>Riverfront</T><T x={560} y={181} s={16} b>Live</T><Box x={708} y={138} w={34} h={34} r={1} /><path className="ln" d="M713 143h8v8h-8zM729 143h8v8h-8zM713 159h8v8h-8zM727 157h5v5h-5zM733 163h4v4h-4z" /><T x={714} y={203} s={10} b>₹799</T>
+    {DAYS.map((day, i) => { const [name, date] = day.split(" "), x = 30 + i * 56.9; return <g key={day}><Box x={x} y={249} w={55} h={56} r={5} /><T x={x + 27.500} y={264} s={9} m>{name}</T><T x={x + 27.500} y={284} s={16} b m>{date}</T></g>; })}
+    <T x={30} y={368} s={14} b>Coming up</T><T x={842} y={367} s={11} b m>See all</T>
+    {EVENTS.map(([title, place, name, date], i) => { const x = 30 + i * 169; return <g key={title}><Box x={x} y={390} w={155} h={218} r={3} /><path className="ln" d={`M${x} 545H${x + 155}`} /><circle className="ln paper" cx={x + 135} cy={410} r={13} /><path className="ln" d={`M${x + 24} 545v-32q0 -14 14 -14t14 14v32M${x + 66} 545v-46q0 -16 16 -16t16 16v46M${x + 112} 545v-28q0 -14 13 -14t13 14v28`} /><circle className="ln" cx={x + 38} cy={488} r={8} /><circle className="ln" cx={x + 82} cy={471} r={9} /><circle className="ln" cx={x + 125} cy={493} r={7} /><T x={x + 20} y={564} s={9} m>{name}</T><T x={x + 20} y={582} s={15} b m>{date}</T><T x={x + 41} y={566} s={11} b>{title}</T><T x={x + 41} y={582} s={9.500}>{place}</T></g>; })}
+  </g>
 );
 
 const CameraWeb = () => (

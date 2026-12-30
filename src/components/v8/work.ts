@@ -28,16 +28,13 @@ export function rentFor(item, days) {
       text: "Stripe can send the same payment message again. The server first saves the number of the message, and the database refuses a number it already has. The second message stops there, so nobody gets double tickets.",
       file: "backend/controllers/paymentController.js",
       code: `try {
-  // Exactly-once processing guard using unique index
   await StripeWebhookEvent.create({
     stripeEventId: event.id,
     eventType: event.type
   });
 } catch (error) {
-  if (error.code === 11000) {
-    // Duplicate webhook received, ignoring
-    return res.json({ received: true });
-  }
+  if (error.code === 11000) return res.json({ received: true });
+  console.error("Webhook lock failed", error);
   return res.status(500).send("Internal Server Error");
 }`,
     },

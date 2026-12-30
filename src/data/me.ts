@@ -29,7 +29,7 @@ export const story = {
     fixes: ["16:34", "16:43", "17:03", "17:17", "17:17", "17:45", "17:51", "17:59", "18:09", "18:16", "19:00"],
     after: "I came back the next day, and the day after.",
   },
-  eventify: { date: "17 July 2026", time: "One year after the first evening", solved: "So the server remembers every message, and stops when it sees the same one again." },
+  eventify: { date: "17 July 2026", time: "One year after the first evening", solved: "So the server remembers every message, and stops when it sees the same one again. The screen shows version 2, from December 2026." },
   plan: { date: "27 November 2026", time: "15:25", title: "This time, I write a plan.", text: "What it must do, how the parts fit, and why. It is there from the first day." },
   gearloop: { problem: "A longer rental costs less per day, so the price changes with the dates.", solved: "The item, the calendar and the total all ask one file for the price, so they always agree." },
 };

@@ -10,7 +10,8 @@
 .v12-bar a:hover { text-decoration: underline; text-underline-offset: 0.3em; }
 
 .v12-panel { position: relative; }
-.v12-panel[data-paper] { color: var(--ink); }
+.v12-panel[data-paper] { --veil: 214 199 180; color: var(--ink); }
+.v12-hard { --veil: 14 22 40; }
 .v12-hold { position: relative; display: flex; align-items: center; min-height: 100svh; overflow: clip; }
 .v12-still, .v12-still img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .v12-text { position: relative; z-index: 1; width: min(39rem, 43vw); padding: 6rem 0 6rem clamp(1.25rem, 4vw, 4rem); text-wrap: pretty; }
@@ -76,8 +77,6 @@
   .v12-story[data-live] .v12-text { background: none; }
   .v12-stage::after { inset: calc(var(--cut, 50%) - 2.5rem) 0 0; opacity: 1; background: linear-gradient(transparent, rgb(var(--veil) / 0.93) 3rem, rgb(var(--veil)) 6rem); }
   .v12-part { display: none; }
-  .v12-panel[data-paper] { --veil: 214 199 180; }
-  .v12-hard { --veil: 14 22 40; }
   .v12-hello .v12-lead { margin-top: 1rem; max-width: none; }
   .v12-hello p:not(.v12-lead) { max-width: none; }
 }
@@ -85,7 +84,6 @@
 /* Less motion, or a very low screen: one picture and one text after the other */
 @media (prefers-reduced-motion: reduce), (max-height: 559px) {
   .v12-panel[data-paper] { --veil: 226 212 194; }
-  .v12-hard { --veil: 14 22 40; }
   .v12-button { transition: none; }
 }
 @media (orientation: landscape) {
