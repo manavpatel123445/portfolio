@@ -2,6 +2,44 @@
 
 Next.js, Three.js and TypeScript. Based on [3D Portfolio by Naresh Khatri](https://github.com/Naresh-Khatri/3d-portfolio) (MIT, see `LICENSE`; keep that file).
 
+See it live: https://manavpatel123445.github.io
+
+## Run it on your computer
+
+You need [Node.js](https://nodejs.org) 20.9 or newer (take the version marked LTS) and [Git](https://git-scm.com). You do not need any keys, a database or an `.env` file.
+
+Open a terminal and run these lines one by one:
+
+```bash
+git clone https://github.com/manavpatel123445/portfolio.git
+cd portfolio
+npm install
+npm run dev
+```
+
+Then open http://localhost:3000 in your browser. You see V12. The other versions open at `/v1`, `/v2`, `/v3`, `/v7`, `/v8`, `/v9/index.html`, `/v10` and `/v11`. To stop the app, press `Ctrl + C` in the terminal.
+
+`npm install` is needed only the first time. It can take a few minutes.
+
+No Git? Open the [project page](https://github.com/manavpatel123445/portfolio), press **Code**, then **Download ZIP**. Unzip it, open a terminal in that folder, and start at `npm install`.
+
+### If it does not start
+
+| What you see | What to do |
+|---|---|
+| `next: command not found` or `'next' is not recognized` | Run `npm install` first, then `npm run dev`. |
+| `Could not read package.json` | You are in the wrong folder. Run `cd portfolio` first. |
+| `You are using Node.js ...` and a version number | Your Node.js is too old. Install the LTS version, open a new terminal, and check it with `node -v`. |
+| `running scripts is disabled on this system` (Windows) | Use Command Prompt, not PowerShell. |
+| Port 3000 is in use | Open the address that the terminal shows, for example http://localhost:3001. |
+
+### Run the finished version
+
+```bash
+npm run build
+npm start
+```
+
 ## Change your content
 
 | What | File |
@@ -55,11 +93,6 @@ To add a project to V7:
 5. Add its id to `SHAPES` in `page.tsx` to choose its place and size.
 
 V3 needs nothing extra for a new project: it gets a stop on the road, its picture on a big screen, and a shop next to it. To give it its own building, add its id to `BUILDINGS` in `src/components/v3/places.tsx`.
-
-## Run it
-
-    npm run dev      # http://localhost:3000
-    npm run build && npm start
 
 ## Put it online on GitHub
 
